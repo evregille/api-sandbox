@@ -82,7 +82,7 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
                 }
                 break;
             case 'endpoint':
-                updateBlock({ ...initBlock, objectType: apiBlock.objectType, path: e.target.value }, blockIndex)
+                updateBlock({ ...initBlock, objectType: apiBlock.objectType, path: e.target.value, title: apiBlock.title }, blockIndex)
                 setMethodsFiltered(e.target.value && e.target.value.length > 0 
                     ? Object.keys(apis.paths[e.target.value]) : [])
                 break;
