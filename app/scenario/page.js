@@ -1,6 +1,6 @@
 import Scenario from "../../components/scenario/Scenario";
 import { getServerSession } from "next-auth";
-import { authOptions } from "../api/auth/[...nextauth]/route";
+import  authOptions from "../../app/lib/configs/auth/authOptions";
 
 export default async function Page() {
   const session = await getServerSession(authOptions);
