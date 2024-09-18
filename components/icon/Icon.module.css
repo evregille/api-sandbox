@@ -1,0 +1,17 @@
+.icon {
+    background: linear-gradient(90deg, #385a22,#48732c );
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    border: 0;
+    border-radius: 3px;
+    margin-right: 0.75rem;
+
+    color: white;
+    cursor: pointer;
+}
+.small {
+    font-size: 1.1rem;
+}
+
+.large {
+    font-size: 1.5rem;
+}

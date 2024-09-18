@@ -1,0 +1,25 @@
+.button {
+    border: 0;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(90deg, #385a22,#48732c );
+    border: none;
+    color: #ffffff;
+    border-radius: 5px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+  
+.button:hover,
+.button:focus {
+    background: linear-gradient(90deg, #385a22,#48732c );
+}
+  
+.button:disabled,
+.button:hover:disabled,
+.button:focus:disabled {
+    background: #ccc;
+    color: #979797;
+    cursor: not-allowed;
+}

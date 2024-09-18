@@ -1,0 +1,18 @@
+.container {
+    margin: 4rem;
+    width: 100%;
+}
+
+.container table {
+    width: 95%;
+    border-collapse: collapse;
+}
+.container td, .container th {
+    border: 1px solid #ddd;
+    padding: 1rem;
+}
+
+.container th {
+  text-align: center;
+  background-color: #385a22;
+}

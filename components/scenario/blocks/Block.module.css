@@ -1,0 +1,80 @@
+.block {
+  width:35rem;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  height: 100%;
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  color: #ddd6cb;
+  background: linear-gradient(90deg, #1c1a21, #1a1622);
+}
+
+.headerText {
+  padding: 0.5rem 1rem 0 1rem;
+}
+
+.success {
+  border-top: 5px solid #385a22 ;
+}
+
+.error {
+  border-top: 5px solid red ;
+}
+.blockLink {
+  color: #385a22
+}
+
+.content {
+  display: flex; 
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.summary {
+  display: flex; 
+  width: 100%;
+  text-align: left;
+  font-size: 0.75rem;
+}
+
+.actions {
+  padding: 1rem;
+  text-align: right;
+}
+
+.actions a {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #385a22,#48732c );
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.actions a:hover,
+.actions a:active {
+  background: linear-gradient(90deg, #385a22,#48732c );
+  box-shadow: 0 0 12px rgba(242, 100, 18, 0.8);
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+  margin: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.row .container {
+  width: 100%;
+}
+
+.actions {
+  text-align: right;
+}

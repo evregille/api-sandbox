@@ -1,0 +1,6 @@
+.jsoneditor {
+  display: flex;
+  flex: 1;
+  text-align: left;
+  min-width: 100%;
+}

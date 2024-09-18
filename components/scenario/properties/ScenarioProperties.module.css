@@ -1,0 +1,20 @@
+.properties {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  width: 35%;
+  min-width: 35rem;
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(254, 222, 222, 0.3);
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  color: #ddd6cb;
+  background: linear-gradient(90deg, #1c1a21, #1a1622);
+}
+
+  
+.row {
+  display: flex;
+  gap: 1rem;
+  margin: 0.5rem;
+}

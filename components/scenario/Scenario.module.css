@@ -1,0 +1,76 @@
+.scenario {
+  margin: 2rem ;
+}
+
+.header {
+    gap: 1rem;
+    margin: 1rem auto 1rem auto;
+    width: 90%;
+    max-width: 75rem;
+    color: #ddd6cb;
+    font-size: 1.5rem;
+}
+
+.header h1 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.highlight {
+  background: linear-gradient(90deg, #385a22,#48732c );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header p {
+  margin: 0;
+}
+
+.cta a {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #385a22,#48732c );
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.cta button {
+  border: 0;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(90deg, #385a22,#48732c );
+  border: none;
+  color: #ffffff;
+  border-radius: 2px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.loading {
+  text-align: center;
+  animation: loading 1.2s ease-in-out infinite;
+}
+
+.blocksContainer {
+  /* width: 95%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
+  grid-gap: 5rem;
+  list-style: none;
+  padding: 0;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(25rem, 1fr);
+  overflow-x: auto;
+  align-items: center; */
+  display: flex;
+  flex-flow: row;
+  overflow-x: auto;
+  gap:5em;
+  flex-wrap: nowrap;
+  width:auto;
+  margin-top: 5rem;
+}

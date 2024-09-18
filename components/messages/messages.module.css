@@ -1,0 +1,11 @@
+.message {
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    font-family: 'Montserrat', sans-serif;
+}
+.error {
+    color:red;
+}
+.success {
+    color: green;
+}
