@@ -7,8 +7,8 @@ export default function Profiles() {
     if (!session) { return  }
     
     return (
-        <main>
+        <div>
             <h1>Profiles</h1>
-        </main>
+        </div>
     )
 }
