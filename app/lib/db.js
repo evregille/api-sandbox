@@ -45,7 +45,6 @@ export const deleteObject = async (userName, fileName) => {
 
 // retrieve a specific object
 export const getObject = async( userName, fileName) => {
-  console.log(userName, fileName)
   if(!userName || !userName.length) return {
     error: true,
     message: "Error: issue with your current identity user name."

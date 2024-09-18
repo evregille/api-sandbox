@@ -24,7 +24,7 @@ export default function Header(){
             <nav className={classes.nav}>
                 <ul>
                     <li>
-                        <NavLink path='/profiles' name='Profiles' />
+                        <NavLink path='/scenario' name='New Scenario' />
                     </li>
                     <li>
                         <NavLink path='/scenarios' name='Scenarios' />

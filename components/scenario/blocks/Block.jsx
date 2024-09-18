@@ -120,10 +120,6 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
                 break;
         }
     }
-
-    
-    
-    console.log(blockIndex, apiBlock)
     return (
         <div className={`${classes.block} ${apiBlock.response && !apiBlock.response.error && apiBlock.response.status < 400? classes.success : apiBlock.response && (apiBlock.response.error || apiBlock.response.status > 399) ? classes.error : ''}`}>
             <BlockNavBar blockIndex={blockIndex} deleteBlock={deleteBlock} duplicateBlock={duplicateBlock}/>

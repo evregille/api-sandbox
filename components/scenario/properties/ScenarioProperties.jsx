@@ -10,16 +10,13 @@ import { Message } from '../../messages/messages';
 
 export default function ScenarioProperties ({ properties, setProperties, onClickAddBlock, onClickSaveScenario }) {
     const [actionResponse, setActionResponse ] = useState(undefined);
-    console.log(actionResponse)
     return (
         <div className={classes.properties}>
             <div className={classes.row}>             
                 <ScenarioPropertiesNavBar 
                     onClickSaveScenario={ async () => {
                         setActionResponse(undefined);
-                        const respo = await onClickSaveScenario()
-                        console.log(respo)
-                        setActionResponse(respo)
+                        setActionResponse(await onClickSaveScenario())
                     }}
                 >
                     <Input 

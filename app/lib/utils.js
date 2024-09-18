@@ -9,7 +9,6 @@ const API_SPECS = [
 ]
 
 const METRONOME_API_URL = "https://api.metronome.com/v1"
-const METRONOME_API_KEY = "ec80c21c99f42f649a63eac81ca4e3cd49a755a09b6e5d8b5d9d3ed10ae45794"
 
 const HEADERS = {
     "Content-Type": "application/json",
@@ -127,7 +126,6 @@ export const listScenarios = async (userName) => {
 }
 
 export const fetchScenario = async (userName, fileName) => {
-    console.log(userName, fileName)
     return await getObject(userName, fileName);
 }
 
