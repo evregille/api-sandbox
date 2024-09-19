@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react';
+import { useState , useEffect} from 'react';
 
 import CodeEditor from './CodeEditor';
-import { createAPIParametersList , updateAPIParameters} from '../../../lib/helper';
+import { createAPIParametersList , updateAPIParameters, filterPathsList} from '../../../lib/helper';
 import BlockNavBar from './BlockNavBar';
 import Button from '../../button/Button';
 import {Select , Label, CheckBoxList, Input } from  '../../form/form';
@@ -17,6 +17,15 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
 
     const [ isParamsDocVisible, setIsParamsDocVisible ] = useState(false);
     const [ isBodyDocVisible, setIsBodyDocVisible ] = useState(false);
+
+    // initiate if any values passed
+    useEffect( () => {
+        if(apiBlock && apiBlock.objectType) 
+            setPathsFiltered(Object.keys(filterPathsList(apis.paths, apiBlock.objectType)))
+
+        if(apiBlock && apiBlock.objectType && apiBlock.path)
+            setMethodsFiltered( Object.keys(apis.paths[apiBlock.path]))
+    }, [apiBlock]);
     
     const tags = [...new Set(apis.tags.map(t => t.name))];
 
@@ -62,29 +71,15 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
         switch(e.target.id){
             case 'type':
                 if(e.target.value !== null && e.target.value !== undefined && e.target.value !== "") {
-                    let apisList = {};
-                    for (const [pathName, pathValue] of Object.entries(apis.paths)) {
-                        for (const [methodName, methodValue] of Object.entries(pathValue)){
-                            if(methodValue.tags.indexOf(e.target.value) !== -1){
-                                apisList[pathName] = pathValue;
-                            }
-                        }
-                    }
-                    updateBlock({ 
-                        ...initBlock,
-                        title: apiBlock.title,
-                        objectType: e.target.value, 
-                    }, blockIndex);
+                    const apisList = filterPathsList(apis.paths, e.target.value);
+                    updateBlock({  ...initBlock, title: apiBlock.title, objectType: e.target.value, }, blockIndex);
                     setPathsFiltered(Object.keys(apisList))
                 }
-                else {
-                    setPathsFiltered(Object.keys(apis.paths))
-                }
+                else  setPathsFiltered(Object.keys(apis.paths))
                 break;
             case 'endpoint':
                 updateBlock({ ...initBlock, objectType: apiBlock.objectType, path: e.target.value, title: apiBlock.title }, blockIndex)
-                setMethodsFiltered(e.target.value && e.target.value.length > 0 
-                    ? Object.keys(apis.paths[e.target.value]) : [])
+                setMethodsFiltered(e.target.value && e.target.value.length > 0 ? Object.keys(apis.paths[e.target.value]) : [])
                 break;
             case 'method':
                 const data = apis.paths[apiBlock.path][e.target.value];
@@ -120,6 +115,7 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
                 break;
         }
     }
+
     return (
         <div className={`${classes.block} ${apiBlock.response && !apiBlock.response.error && apiBlock.response.status < 400? classes.success : apiBlock.response && (apiBlock.response.error || apiBlock.response.status > 399) ? classes.error : ''}`}>
             <BlockNavBar blockIndex={blockIndex} deleteBlock={deleteBlock} duplicateBlock={duplicateBlock}/>
