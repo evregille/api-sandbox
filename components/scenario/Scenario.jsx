@@ -36,7 +36,6 @@ export default function Scenario({ initScenario}){
         (async () => {
             if(initScenario && initScenario.properties && initScenario.properties.title && initScenario.properties.title.length > 0){
                 const response = await fetchScenario(initScenario.properties.title);
-                console.log(response);
                 if(!response.error) setScenario(response.scenario)
             }
         })()
@@ -87,6 +86,8 @@ export default function Scenario({ initScenario}){
         }  
         else return {error: true, message: "Please provide a title to your scenario."}
     }
+
+    console.log(scenario)
 
     return (
         <div className={classes.scenario}>

@@ -3,7 +3,8 @@
 import { useState , useEffect} from 'react';
 
 import CodeEditor from './CodeEditor';
-import { createAPIParametersList , updateAPIParameters, filterPathsList} from '../../../lib/helper';
+import { createAPIParametersList , updateAPIParameters, filterPathsList, convertCurlCommand} from '../../../lib/helper';
+
 import BlockNavBar from './BlockNavBar';
 import Button from '../../button/Button';
 import {Select , Label, CheckBoxList, Input } from  '../../form/form';
@@ -15,8 +16,8 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
     const [ pathsFiltered , setPathsFiltered] = useState(Object.keys(apis.paths));
     const [ methodsFiltered, setMethodsFiltered ] = useState(apiBlock.path && apiBlock.path.length > 0 ? Object.keys(apis.paths[apiBlock.path]) : []);
 
-    const [ isParamsDocVisible, setIsParamsDocVisible ] = useState(false);
-    const [ isBodyDocVisible, setIsBodyDocVisible ] = useState(false);
+    const [ isParamsDocVisible, setIsParamsDocVisible ] = useState(true);
+    const [ isBodyDocVisible, setIsBodyDocVisible ] = useState(true);
 
     // initiate if any values passed
     useEffect( () => {
@@ -65,6 +66,11 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
 
     const handleShowBodyDocClick = () => {
         setIsBodyDocVisible(!isBodyDocVisible);
+    }
+    const exportCurlCommand = (e) => {
+        const response = convertCurlCommand(apiBlock);
+        if(!response.error) navigator.clipboard.writeText(response.curlCommand);
+        console.log(convertCurlCommand(apiBlock));
     }
 
     const onSelectHanlder = (e) => {
@@ -118,9 +124,9 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
 
     return (
         <div className={`${classes.block} ${apiBlock.response && !apiBlock.response.error && apiBlock.response.status < 400? classes.success : apiBlock.response && (apiBlock.response.error || apiBlock.response.status > 399) ? classes.error : ''}`}>
-            <BlockNavBar blockIndex={blockIndex} deleteBlock={deleteBlock} duplicateBlock={duplicateBlock}/>
+            <BlockNavBar blockIndex={blockIndex} deleteBlock={deleteBlock} duplicateBlock={duplicateBlock} exportCurlCommand={exportCurlCommand}/>
             <div className={classes.content}>
-                <div className={classes.row}>
+                <div className={`${classes.row} ${classes.rowTitle}`}>
                     <Input 
                         label={"API Title"} 
                         selectedValue={apiBlock.title} 

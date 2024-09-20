@@ -1,9 +1,9 @@
 .navbar {
   width: 100%;
   overflow: hidden;
-  padding: 0.25rem;
+  padding: 2rem 0.75rem; 
   text-align: center;
-  margin: 0.75rem;
+  /* margin: 0.75rem; */
 }
 .navLeft {
   float: left;
