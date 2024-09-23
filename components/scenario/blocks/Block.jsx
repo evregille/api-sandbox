@@ -25,7 +25,7 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
             setPathsFiltered(Object.keys(filterPathsList(apis.paths, apiBlock.objectType)))
 
         if(apiBlock && apiBlock.objectType && apiBlock.path)
-            setMethodsFiltered( Object.keys(apis.paths[apiBlock.path]))
+            setMethodsFiltered( Object.keys(apis.paths[apiBlock.path]));
     }, [apiBlock]);
     
     const tags = [...new Set(apis.tags.map(t => t.name))];
@@ -70,7 +70,6 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
     const exportCurlCommand = (e) => {
         const response = convertCurlCommand(apiBlock);
         if(!response.error) navigator.clipboard.writeText(response.curlCommand);
-        console.log(convertCurlCommand(apiBlock));
     }
 
     const onSelectHanlder = (e) => {
@@ -79,7 +78,8 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
                 if(e.target.value !== null && e.target.value !== undefined && e.target.value !== "") {
                     const apisList = filterPathsList(apis.paths, e.target.value);
                     updateBlock({  ...initBlock, title: apiBlock.title, objectType: e.target.value, }, blockIndex);
-                    setPathsFiltered(Object.keys(apisList))
+                    setPathsFiltered(Object.keys(apisList));
+                    // setMethodsFiltered([])
                 }
                 else  setPathsFiltered(Object.keys(apis.paths))
                 break;

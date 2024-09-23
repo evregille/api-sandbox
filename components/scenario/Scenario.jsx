@@ -87,8 +87,6 @@ export default function Scenario({ initScenario}){
         else return {error: true, message: "Please provide a title to your scenario."}
     }
 
-    console.log(scenario)
-
     return (
         <div className={classes.scenario}>
             <ScenarioProperties 

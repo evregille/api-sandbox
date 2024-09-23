@@ -1,5 +1,6 @@
 import classes from './ScenarioPropertiesNavBar.module.css'
 import Icon from '../../icon/Icon';
+
 export default function ScenarioPropertiesNavBar({onClickSaveScenario, children}){
     return(
         <div className={classes.navbar}>
