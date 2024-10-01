@@ -170,13 +170,14 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
                                 </span>
                             </>}
                         </div>
-                    </div>
-                    { apiBlock.requestParams && apiBlock.requestParams.length > 0 && <>
+                    </div> 
+                    { apiBlock.requestParamsProperties && Object.keys(apiBlock.requestParamsProperties).length > 0 &&
+                    <>
                         <div className={classes.row}>
                             <div className={classes.container}>
                                 <Label>Request URL Parameters</Label>
                                 <CodeEditor
-                                    content={{ text: apiBlock.requestParams }}
+                                    content={{ text: apiBlock.requestParams && apiBlock.requestParams.length > 0 ? apiBlock.requestParams : "{}" }}
                                     readOnly={ false }
                                     mode = { 'text' }
                                     indentation = {2}
@@ -186,7 +187,6 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
                                 />
                             </div>
                         </div>
-                        { apiBlock.requestParamsProperties && Object.keys(apiBlock.requestParamsProperties).length > 0 &&
                         <div className={classes.row}>
                             <div className={classes.container}>
                                 <Label>Available URL Parameters <a className={"bodyLink"} onClick={ handleShowParamsDocClick }>{ isParamsDocVisible ? '(HIDE)' : '(SHOW)' }</a></Label>
@@ -197,14 +197,15 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
                                 />
                                 }
                             </div>
-                        </div>}
+                        </div>
                     </>}
-                    { apiBlock.requestBody && apiBlock.requestBody.length > 0  && <>
+                    { apiBlock.requestBodyProperties && Object.keys(apiBlock.requestBodyProperties).length > 0 &&
+                    <>
                         <div className={classes.row}>
                             <div className={classes.container}>
                                 <Label>Request Body</Label>
                                 <CodeEditor
-                                    content={{ text: apiBlock.requestBody }}
+                                    content={{ text: apiBlock.requestBody && apiBlock.requestBody.length > 0 ? apiBlock.requestBody : "{}" }}
                                     readOnly={ false }
                                     mode = { 'text' }
                                     indentation = {2}
@@ -214,7 +215,6 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
                                 />
                             </div>
                         </div>
-                        { apiBlock.requestBodyProperties && Object.keys(apiBlock.requestBodyProperties).length > 0 &&
                         <div className={classes.row}>
                             <div className={classes.container}>
                                 <Label>Available Body Parameters <a className={"blockLink"} onClick={ handleShowBodyDocClick }>{ isBodyDocVisible ? '(HIDE)' : '(SHOW)' }</a></Label>
@@ -225,11 +225,11 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
                                     />
                                 }
                             </div>
-                        </div>}
+                        </div>
                     </>}
 
                     <div className={classes.actions}>
-                        <Button onClickMethod={handleApiRequest}>Send</Button>
+                        <Button onClickMethod={handleApiRequest}>SEND</Button>
                     </div>
                     <div className={classes.row}>
                         { apiBlock.response && Object.keys(apiBlock.response).length > 0 &&
