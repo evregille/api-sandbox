@@ -1,5 +1,6 @@
 .navbar {
   width: 100%;
+  min-height: 15rem;
   overflow: hidden;
   padding: 0.25rem;
   text-align: center;
@@ -18,4 +19,5 @@
 
 .navRight{
   float:right;
+  min-height: 100%;
 }
