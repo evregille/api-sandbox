@@ -5,14 +5,14 @@ import { useState , useEffect} from 'react';
 import CodeEditor from './CodeEditor';
 import { createAPIParametersList , updateAPIParameters, filterPathsList, convertCurlCommand} from '../../../lib/helper';
 
-import BlockNavBar from './BlockNavBar';
+import {BlockNavBar} from './BlockNavBar';
 import Button from '../../button/Button';
 import {Select , Label, CheckBoxList, Input } from  '../../form/form';
 
 import classes from './Block.module.css';
 
 
-export default function Block ( { initBlock, apiBlock,  blockIndex, apis, deleteBlock, updateBlock, duplicateBlock, sendApiRequest }){
+export default function Block ( { emptyBlock, apiBlock,  blockIndex, apis, deleteBlock, updateBlock, duplicateBlock, sendApiRequest }){
     const [ pathsFiltered , setPathsFiltered] = useState(Object.keys(apis.paths));
     const [ methodsFiltered, setMethodsFiltered ] = useState(apiBlock.path && apiBlock.path.length > 0 ? Object.keys(apis.paths[apiBlock.path]) : []);
 
@@ -77,14 +77,14 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
             case 'type':
                 if(e.target.value !== null && e.target.value !== undefined && e.target.value !== "") {
                     const apisList = filterPathsList(apis.paths, e.target.value);
-                    updateBlock({  ...initBlock, title: apiBlock.title, objectType: e.target.value, }, blockIndex);
+                    updateBlock({  ...emptyBlock, title: apiBlock.title, objectType: e.target.value, }, blockIndex);
                     setPathsFiltered(Object.keys(apisList));
                     // setMethodsFiltered([])
                 }
                 else  setPathsFiltered(Object.keys(apis.paths))
                 break;
             case 'endpoint':
-                updateBlock({ ...initBlock, objectType: apiBlock.objectType, path: e.target.value, title: apiBlock.title }, blockIndex)
+                updateBlock({ ...emptyBlock, objectType: apiBlock.objectType, path: e.target.value, title: apiBlock.title }, blockIndex)
                 setMethodsFiltered(e.target.value && e.target.value.length > 0 ? Object.keys(apis.paths[e.target.value]) : [])
                 break;
             case 'method':
@@ -126,7 +126,7 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
         <div className={`${classes.block} ${apiBlock.response && !apiBlock.response.error && apiBlock.response.status < 400? classes.success : apiBlock.response && (apiBlock.response.error || apiBlock.response.status > 399) ? classes.error : ''}`}>
             <BlockNavBar blockIndex={blockIndex} deleteBlock={deleteBlock} duplicateBlock={duplicateBlock} exportCurlCommand={exportCurlCommand}/>
             <div className={classes.content}>
-                <div className={`${classes.row} ${classes.rowTitle}`}>
+                <div className={classes.row}>
                     <Input 
                         label={"API Title"} 
                         selectedValue={apiBlock.title} 
@@ -134,117 +134,117 @@ export default function Block ( { initBlock, apiBlock,  blockIndex, apis, delete
                         id="blockTitle"
                     />
                 </div>
+                <div className={classes.row}>
+                    <Select 
+                        id={"type"}
+                        label={"Object"}
+                        selectedValue={apiBlock.objectType}
+                        options={tags}
+                        onChangeMethod={onSelectHanlder}
+                    />
+                </div>
+                <div className={classes.row}>
+                    <Select 
+                        id={"endpoint"}
+                        label={"Endpoint"}
+                        selectedValue={apiBlock.path }
+                        options={pathsFiltered}
+                        onChangeMethod={onSelectHanlder}
+                    />
+                </div>
+                <div className={classes.row}>
+                    <Select 
+                        id={"method"}
+                        label={"Method"}
+                        selectedValue={apiBlock.method }
+                        options={methodsFiltered}
+                        onChangeMethod={onSelectHanlder}
+                    />
+                </div>
+                <div className={classes.row}>
+                    <div>
+                        { apiBlock.path && apiBlock.method && <>
+                            <Label >API Description</Label>
+                            <span className={classes.summary}>
+                                {apis.paths[apiBlock.path][apiBlock.method].description}
+                            </span>
+                        </>}
+                    </div>
+                </div> 
+                { apiBlock.requestParamsProperties && Object.keys(apiBlock.requestParamsProperties).length > 0 &&
+                <>
                     <div className={classes.row}>
-                        <Select 
-                            id={"type"}
-                            label={"Object"}
-                            selectedValue={apiBlock.objectType}
-                            options={tags}
-                            onChangeMethod={onSelectHanlder}
-                        />
+                        <div className={classes.container}>
+                            <Label>Request URL Parameters</Label>
+                            <CodeEditor
+                                content={{ text: apiBlock.requestParams && apiBlock.requestParams.length > 0 ? apiBlock.requestParams : "{}" }}
+                                readOnly={ false }
+                                mode = { 'text' }
+                                indentation = {2}
+                                mainMenuBar = { false }
+                                navigationBar = { false }
+                                onChange = {handleParamsRequestChange}
+                            />
+                        </div>
                     </div>
                     <div className={classes.row}>
-                        <Select 
-                            id={"endpoint"}
-                            label={"Endpoint"}
-                            selectedValue={apiBlock.path }
-                            options={pathsFiltered}
-                            onChangeMethod={onSelectHanlder}
-                        />
+                        <div className={classes.container}>
+                            <Label>Available URL Parameters <a className={"bodyLink"} onClick={ handleShowParamsDocClick }>{ isParamsDocVisible ? '(HIDE)' : '(SHOW)' }</a></Label>
+                            { isParamsDocVisible &&  
+                                <CheckBoxList 
+                                    list={listParametersURL}
+                                    onClickCheckBox={ (e) => onClickCheckBox(e.target.id, e.target.checked, 'url')}
+                            />
+                            }
+                        </div>
+                    </div>
+                </>}
+                { apiBlock.requestBodyProperties && Object.keys(apiBlock.requestBodyProperties).length > 0 &&
+                <>
+                    <div className={classes.row}>
+                        <div className={classes.container}>
+                            <Label>Request Body</Label>
+                            <CodeEditor
+                                content={{ text: apiBlock.requestBody && apiBlock.requestBody.length > 0 ? apiBlock.requestBody : "{}" }}
+                                readOnly={ false }
+                                mode = { 'text' }
+                                indentation = {2}
+                                mainMenuBar = { false }
+                                navigationBar = { false }
+                                onChange = {handleBodyRequestChange}
+                            />
+                        </div>
                     </div>
                     <div className={classes.row}>
-                        <Select 
-                            id={"method"}
-                            label={"Method"}
-                            selectedValue={apiBlock.method }
-                            options={methodsFiltered}
-                            onChangeMethod={onSelectHanlder}
-                        />
+                        <div className={classes.container}>
+                            <Label>Available Body Parameters <a className={"blockLink"} onClick={ handleShowBodyDocClick }>{ isBodyDocVisible ? '(HIDE)' : '(SHOW)' }</a></Label>
+                            { isBodyDocVisible &&
+                                <CheckBoxList 
+                                    list={listParametersBody}
+                                    onClickCheckBox={ (e) => onClickCheckBox(e.target.id, e.target.checked, 'body')}
+                                />
+                            }
+                        </div>
                     </div>
-                    <div className={classes.row}>
-                        <div>
-                            { apiBlock.path && apiBlock.method && <>
-                                <Label >API Description</Label>
-                                <span className={classes.summary}>
-                                    {apis.paths[apiBlock.path][apiBlock.method].description}
-                                </span>
-                            </>}
-                        </div>
-                    </div> 
-                    { apiBlock.requestParamsProperties && Object.keys(apiBlock.requestParamsProperties).length > 0 &&
-                    <>
-                        <div className={classes.row}>
-                            <div className={classes.container}>
-                                <Label>Request URL Parameters</Label>
-                                <CodeEditor
-                                    content={{ text: apiBlock.requestParams && apiBlock.requestParams.length > 0 ? apiBlock.requestParams : "{}" }}
-                                    readOnly={ false }
-                                    mode = { 'text' }
-                                    indentation = {2}
-                                    mainMenuBar = { false }
-                                    navigationBar = { false }
-                                    onChange = {handleParamsRequestChange}
-                                />
-                            </div>
-                        </div>
-                        <div className={classes.row}>
-                            <div className={classes.container}>
-                                <Label>Available URL Parameters <a className={"bodyLink"} onClick={ handleShowParamsDocClick }>{ isParamsDocVisible ? '(HIDE)' : '(SHOW)' }</a></Label>
-                                { isParamsDocVisible &&  
-                                    <CheckBoxList 
-                                        list={listParametersURL}
-                                        onClickCheckBox={ (e) => onClickCheckBox(e.target.id, e.target.checked, 'url')}
-                                />
-                                }
-                            </div>
-                        </div>
-                    </>}
-                    { apiBlock.requestBodyProperties && Object.keys(apiBlock.requestBodyProperties).length > 0 &&
-                    <>
-                        <div className={classes.row}>
-                            <div className={classes.container}>
-                                <Label>Request Body</Label>
-                                <CodeEditor
-                                    content={{ text: apiBlock.requestBody && apiBlock.requestBody.length > 0 ? apiBlock.requestBody : "{}" }}
-                                    readOnly={ false }
-                                    mode = { 'text' }
-                                    indentation = {2}
-                                    mainMenuBar = { false }
-                                    navigationBar = { false }
-                                    onChange = {handleBodyRequestChange}
-                                />
-                            </div>
-                        </div>
-                        <div className={classes.row}>
-                            <div className={classes.container}>
-                                <Label>Available Body Parameters <a className={"blockLink"} onClick={ handleShowBodyDocClick }>{ isBodyDocVisible ? '(HIDE)' : '(SHOW)' }</a></Label>
-                                { isBodyDocVisible &&
-                                    <CheckBoxList 
-                                        list={listParametersBody}
-                                        onClickCheckBox={ (e) => onClickCheckBox(e.target.id, e.target.checked, 'body')}
-                                    />
-                                }
-                            </div>
-                        </div>
-                    </>}
+                </>}
 
-                    <div className={classes.actions}>
-                        <Button onClickMethod={handleApiRequest}>SEND</Button>
-                    </div>
-                    <div className={classes.row}>
-                        { apiBlock.response && Object.keys(apiBlock.response).length > 0 &&
-                           <div className={classes.container}>
-                                <Label>API Response</Label>
-                                <CodeEditor
-                                    content={{ json: apiBlock.response }}
-                                    readOnly={ true }
-                                    mode = { 'text' }
-                                    indentation = {2}
-                                    mainMenuBar = { false }
-                                    navigationBar = { false }
-                                />
-                            </div>}
-                    </div>
+                <div className={classes.actions}>
+                    <Button onClickMethod={handleApiRequest}>SEND</Button>
+                </div>
+                <div className={classes.row}>
+                    { apiBlock.response && Object.keys(apiBlock.response).length > 0 &&
+                        <div className={classes.container}>
+                            <Label>API Response</Label>
+                            <CodeEditor
+                                content={{ json: apiBlock.response }}
+                                readOnly={ true }
+                                mode = { 'text' }
+                                indentation = {2}
+                                mainMenuBar = { false }
+                                navigationBar = { false }
+                            />
+                        </div>}
+                </div>
             </div>
         </div>
     );

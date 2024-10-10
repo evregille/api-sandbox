@@ -5,10 +5,10 @@ import { fetchAPISpec, fetchScenario , metronomeApiRequest, saveScenario } from 
 
 import Block from './blocks/Block';
 import ScenarioProperties from './properties/ScenarioProperties';
-
+import WebhookView from './blocks/WebhookViewer';
 import classes from './Scenario.module.css';
 
-const initBlock = {
+const emptyBlock = {
     apiSpec: undefined,
     response: undefined,
     requestBodyProperties:undefined, 
@@ -21,8 +21,12 @@ const initBlock = {
     title: ""
 }
 
+const emptyProperties = {
+    
+}
+
 export default function Scenario({ initScenario}){
-    const [scenario , setScenario] = useState(initScenario || {properties: {}, blocks: [initBlock]});
+    const [scenario , setScenario] = useState(initScenario || {properties: {}, blocks: [emptyBlock]});
     const [apis, setApis] = useState(undefined);
 
     useEffect(() =>{
@@ -44,7 +48,7 @@ export default function Scenario({ initScenario}){
     /* Scenarios Properties Methods */
     const onClickAddBlock = (e) => {
         e.preventDefault()
-        setScenario( {...scenario, blocks: [...scenario.blocks, initBlock ] })
+        setScenario( {...scenario, blocks: [...scenario.blocks, emptyBlock ] })
     }
 
     const setProperties = (properties) => {
@@ -86,7 +90,7 @@ export default function Scenario({ initScenario}){
         }  
         else return {error: true, message: "Please provide a title to your scenario."}
     }
-
+    
     return (
         <div className={classes.scenario}>
             <ScenarioProperties 
@@ -94,14 +98,22 @@ export default function Scenario({ initScenario}){
                 onClickAddBlock={onClickAddBlock} 
                 setProperties={setProperties}
                 onClickSaveScenario={onClickSaveScenario}
-            />        
-            {apis && scenario &&<>
+            />
+            
+            {apis && scenario && <>
                 {/* blocks */}
                 <div className={classes.blocksContainer}>
+                    {scenario.properties && scenario.properties.webhookViewerUrl && scenario.properties.webhookViewerUrl.length >0 && 
+                        
+                            <WebhookView
+                                webhookViewerUrl = {scenario.properties.webhookViewerUrl}
+                            ></WebhookView> 
+                       
+                    }
                     {scenario.blocks.map((block, idx) => {
                         return (
                             <Block 
-                                initBlock={initBlock}
+                                emptyBlock={emptyBlock}
                                 key={idx}
                                 blockIndex = {idx} 
                                 apiBlock={block} 

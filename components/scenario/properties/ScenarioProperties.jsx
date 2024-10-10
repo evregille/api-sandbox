@@ -38,6 +38,14 @@ export default function ScenarioProperties ({ properties, setProperties, onClick
                     />
                 </div>
                 <div className={classes.row}>   
+                    <Input 
+                        id={"webhookViewerUrl"}
+                        label={"Webhook Viewer URL"}
+                        selectedValue={ properties.webhookViewerUrl }
+                        onChangeMethod={ (e) => setProperties( {...properties, webhookViewerUrl: e.target.value }) }
+                    />
+                </div>
+                <div className={classes.row}>   
                     {actionResponse && actionResponse.message && 
                         <Message type={actionResponse.error ? 'error' : 'success'}>
                             {actionResponse.message}

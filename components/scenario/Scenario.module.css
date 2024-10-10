@@ -72,5 +72,6 @@
   gap:5em;
   flex-wrap: nowrap;
   width:auto;
-  margin-top: 5rem;
+  margin-top: 2rem;
+  padding:0;
 }
