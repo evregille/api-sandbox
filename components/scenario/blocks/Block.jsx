@@ -18,7 +18,7 @@ export default function Block ( { emptyBlock, apiBlock,  blockIndex, apis, delet
 
     const [ isParamsDocVisible, setIsParamsDocVisible ] = useState(true);
     const [ isBodyDocVisible, setIsBodyDocVisible ] = useState(true);
-
+ 
     // initiate if any values passed
     useEffect( () => {
         if(apiBlock && apiBlock.objectType) 
@@ -27,8 +27,6 @@ export default function Block ( { emptyBlock, apiBlock,  blockIndex, apis, delet
         if(apiBlock && apiBlock.objectType && apiBlock.path)
             setMethodsFiltered( Object.keys(apis.paths[apiBlock.path]));
     }, [apiBlock]);
-    
-    const tags = [...new Set(apis.tags.map(t => t.name))];
 
     const listParametersBody = createAPIParametersList(apiBlock.requestBody, apiBlock.requestBodyProperties);
     const listParametersURL = createAPIParametersList(apiBlock.requestParams, apiBlock.requestParamsProperties);
@@ -128,18 +126,19 @@ export default function Block ( { emptyBlock, apiBlock,  blockIndex, apis, delet
             <div className={classes.content}>
                 <div className={classes.row}>
                     <Input 
-                        label={"API Title"} 
+                        label={"Notes"} 
                         selectedValue={apiBlock.title} 
                         onChangeMethod={onSelectHanlder} 
                         id="blockTitle"
+                        countRows = {3}
                     />
                 </div>
                 <div className={classes.row}>
                     <Select 
                         id={"type"}
-                        label={"Object"}
+                        label={"Category"}
                         selectedValue={apiBlock.objectType}
-                        options={tags}
+                        options={apis.categories}
                         onChangeMethod={onSelectHanlder}
                     />
                 </div>

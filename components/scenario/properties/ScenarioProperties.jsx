@@ -17,6 +17,10 @@ export default function ScenarioProperties ({ properties, setProperties, onClick
         setProperties({...properties, variables: updatedContent.text })
     }
 
+    const handlePropertiesChange = (e) => {
+        setProperties( {...properties, [e.target.id]: e.target.value });
+    }
+    console.log(properties)
     return (
         <div className={classes.properties}>
             <div className={`${classes.column} ${classes.col1}`}>
@@ -25,15 +29,15 @@ export default function ScenarioProperties ({ properties, setProperties, onClick
                         id={"title"}
                         label={"Scenario Title"}
                         selectedValue={ properties.title }
-                        onChangeMethod={ (e) => setProperties( {...properties, title: e.target.value }) }
+                        onChangeMethod={ handlePropertiesChange }
                     />    
                 </div>
                 <div className={classes.row}>   
                     <Input 
-                        id={"apikey"}
+                        id={"api_key"}
                         label={"API Key (only sandbox should be used)"}
                         selectedValue={ properties.api_key }
-                        onChangeMethod={ (e) => setProperties( {...properties, api_key: e.target.value }) }
+                        onChangeMethod={ handlePropertiesChange }
                         type="password"
                     />
                 </div>
@@ -42,7 +46,7 @@ export default function ScenarioProperties ({ properties, setProperties, onClick
                         id={"webhookViewerUrl"}
                         label={"Webhook Viewer URL"}
                         selectedValue={ properties.webhookViewerUrl }
-                        onChangeMethod={ (e) => setProperties( {...properties, webhookViewerUrl: e.target.value }) }
+                        onChangeMethod={ handlePropertiesChange }
                     />
                 </div>
                 <div className={classes.row}>   
@@ -82,7 +86,8 @@ export default function ScenarioProperties ({ properties, setProperties, onClick
                 <ScenarioPropertiesNavBar 
                     onClickSaveScenario={ async () => {
                         setActionResponse(undefined);
-                        setActionResponse(await onClickSaveScenario())
+                        const response = await onClickSaveScenario();
+                        setActionResponse(response)
                     }}
                 ></ScenarioPropertiesNavBar>
             </div>

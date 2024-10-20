@@ -9,7 +9,7 @@ export default function ScenarioPropertiesNavBar({onClickSaveScenario, children}
             <div className={classes.navLeft}>{children}</div>
             <div className={classes.navRight}>
                 <Tooltip tooltipText={"Save Scenario"}>
-                    <Icon onClickMethod={()=>{onClickSaveScenario()}} iconClassName={"fa fa-fw fa-save"} />
+                    <Icon onClickMethod={onClickSaveScenario} iconClassName={"fa fa-fw fa-save"} />
                 </Tooltip> 
                 <Tooltip tooltipText={"Help"}>
                     <Icon onClickMethod={ () => {window.open(HELP_URL, '_blank').focus();}} iconClassName={"fa fa-fw fa-question"} />    

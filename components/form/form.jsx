@@ -28,21 +28,33 @@ export function Label({ children }){
         </div>)
 }
 
-export function Input({ label, selectedValue, onChangeMethod, id, type}){
+export function Input({ label, selectedValue, onChangeMethod, id, type, countRows}){
     return (
         <div className={classes.container}>
              <Label>{label}</Label>
-             <input 
-                name={id}
-                id={id}
-                value={ selectedValue }
-                onChange={ onChangeMethod }
-                type= { type ? type : 'text'}
-            />
+            {
+                countRows && <textarea 
+                    name={id}
+                    id={id}
+                    value={ selectedValue }
+                    onChange={ onChangeMethod }
+                    row= {countRows}
+                />
+            }
+            { 
+                !countRows && <input 
+                    name={id}
+                    id={id}
+                    value={ selectedValue }
+                    onChange={ onChangeMethod }
+                    type= { type ? type : 'text'}
+                />
+            
+            }
+             
         </div>
     )
 }
-
 
 export function CheckBoxList({list, onClickCheckBox}){
     return(
@@ -54,6 +66,7 @@ export function CheckBoxList({list, onClickCheckBox}){
                         id={l.value} 
                         value={l.value}
                         checked={l.checked} 
+                        required={l.required}
                         onClickCheckBox={onClickCheckBox}
                     />
                 );
@@ -62,7 +75,7 @@ export function CheckBoxList({list, onClickCheckBox}){
     )
 }
 
-function CheckBox({id, value, checked, onClickCheckBox}){
+function CheckBox({id, value, checked, required, onClickCheckBox}){
     return (
         <div>
             <input 
@@ -72,8 +85,9 @@ function CheckBox({id, value, checked, onClickCheckBox}){
                 value={value} 
                 checked={checked} 
                 onClick={onClickCheckBox}
+                onChange = { () => {}}
             />
-            <apan className={classes.labelCheckbox}>{value}</apan>
+            <span className={classes.labelCheckbox}>{value} {required && <span className={classes.required}>(required)</span>}</span>
         </div>
        
     )

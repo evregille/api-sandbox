@@ -22,11 +22,13 @@ const emptyBlock = {
 }
 
 const emptyProperties = {
-    
+    api_key:"",
+    title:"",
+    webhookViewerUrl:""
 }
 
 export default function Scenario({ initScenario}){
-    const [scenario , setScenario] = useState(initScenario || {properties: {}, blocks: [emptyBlock]});
+    const [scenario , setScenario] = useState( initScenario || { properties: emptyProperties, blocks: [emptyBlock] } );
     const [apis, setApis] = useState(undefined);
 
     useEffect(() =>{
@@ -85,9 +87,8 @@ export default function Scenario({ initScenario}){
 
     const onClickSaveScenario = async () => {
         const { title } = scenario.properties;
-        if(title && title.length > 0){
+        if(title && title.length > 0)
             return await saveScenario(scenario);  
-        }  
         else return {error: true, message: "Please provide a title to your scenario."}
     }
     
@@ -99,16 +100,13 @@ export default function Scenario({ initScenario}){
                 setProperties={setProperties}
                 onClickSaveScenario={onClickSaveScenario}
             />
-            
             {apis && scenario && <>
                 {/* blocks */}
                 <div className={classes.blocksContainer}>
                     {scenario.properties && scenario.properties.webhookViewerUrl && scenario.properties.webhookViewerUrl.length >0 && 
-                        
                             <WebhookView
                                 webhookViewerUrl = {scenario.properties.webhookViewerUrl}
                             ></WebhookView> 
-                       
                     }
                     {scenario.blocks.map((block, idx) => {
                         return (

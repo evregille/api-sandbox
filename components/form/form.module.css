@@ -39,3 +39,7 @@
     color: #ddd6cb;
     margin-left: 0.5rem
 }
+
+.required {
+    color: #d15454;
+}

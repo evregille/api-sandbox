@@ -15,6 +15,7 @@ export default function WebhookVieww ( { webhookViewerUrl }){
 
 
     const fetchEvents = async () => {
+        setEvents([]);
         try {
             new URL(webhookViewerUrl);
         } catch (e) {
