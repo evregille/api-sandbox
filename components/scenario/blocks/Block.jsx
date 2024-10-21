@@ -3,12 +3,13 @@
 import { useState , useEffect} from 'react';
 
 import CodeEditor from './CodeEditor';
-import { createAPIParametersList , updateAPIParameters, filterPathsList, convertCurlCommand} from '../../../lib/helper';
+import { createAPIParametersList , updateAPIParameters, filterPathsList, convertCurlCommand, goToNextPage } from '../../../lib/helper';
 
 import {BlockNavBar} from './BlockNavBar';
 import Button from '../../button/Button';
 import {Select , Label, CheckBoxList, Input } from  '../../form/form';
-
+import Icon from '../../icon/Icon';
+import Tooltip from '../../tooltip/Tooltip';
 import classes from './Block.module.css';
 
 
@@ -233,7 +234,16 @@ export default function Block ( { emptyBlock, apiBlock,  blockIndex, apis, delet
                 <div className={classes.row}>
                     { apiBlock.response && Object.keys(apiBlock.response).length > 0 &&
                         <div className={classes.container}>
-                            <Label>API Response</Label>
+                            <Label>API Response 
+                            { 
+                                apiBlock.response.result && apiBlock.response.result.next_page && 
+                                    <span className={classes.next}><Tooltip tooltipText={"go to next page"}><Icon
+                                        onClickMethod={ () => { sendApiRequest( blockIndex, apiBlock.response.result.next_page ) } }
+                                        iconClassName="fa fa-fw fa-forward" 
+                                        iconSize="small"
+                                    /></Tooltip></span>
+                            }
+                            </Label>
                             <CodeEditor
                                 content={{ json: apiBlock.response }}
                                 readOnly={ true }

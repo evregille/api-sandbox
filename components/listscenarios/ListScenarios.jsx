@@ -15,7 +15,7 @@ export default function ListScenarios({}){
     const [scenarios, setScenarios] = useState(undefined);
     const [actionResponse, setActionResponse] = useState(undefined);
     const router = useRouter();
-
+    
     useEffect( () => {
         (async () => {
             const response = await listScenarios();
@@ -46,7 +46,7 @@ export default function ListScenarios({}){
                             <td>
                                 <div>
                                     {/* <Link href={`/scenario/${s.Key}`}> */}
-                                        <Icon onClickMethod = {() => { console.log('hello'); router.push(`/scenario/${s.Key}`)}} iconClassName={"fa fa-fw fa-eye"}/>
+                                        <Icon onClickMethod = {() => { router.push(`/scenario/${s.Key}`)}} iconClassName={"fa fa-fw fa-eye"}/>
                                     {/* </Link> */}
                                     <Icon onClickMethod = {async () => { 
                                         const response = await deleteScenario(s.Key);

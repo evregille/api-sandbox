@@ -82,3 +82,7 @@
 .actions {
   text-align: right;
 }
+
+.next {
+  margin-left: 1rem;
+}

@@ -20,7 +20,7 @@ export default function ScenarioProperties ({ properties, setProperties, onClick
     const handlePropertiesChange = (e) => {
         setProperties( {...properties, [e.target.id]: e.target.value });
     }
-    console.log(properties)
+    
     return (
         <div className={classes.properties}>
             <div className={`${classes.column} ${classes.col1}`}>

@@ -57,9 +57,9 @@ export default function Scenario({ initScenario}){
         setScenario({ ...scenario, properties })
     }
 
-    const sendApiRequest = async (blockIndex) => {
+    const sendApiRequest = async (blockIndex, nextPage) => {
         updateBlock({ ...scenario.blocks[blockIndex], response: undefined, }, blockIndex)
-        const response = await metronomeApiRequest(scenario.blocks[blockIndex], scenario)
+        const response = await metronomeApiRequest(scenario.blocks[blockIndex], scenario, nextPage)
         updateBlock({ ...scenario.blocks[blockIndex], response, }, blockIndex)
     }
 
