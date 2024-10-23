@@ -1,9 +1,8 @@
 import Scenario from "../../../components/scenario/Scenario";
-import { getServerSession } from "next-auth";
-import  authOptions from "../../../app/lib/configs/auth/authOptions";
+import { getSession } from '../../lib/authenticate';
 
 export default async function LoadScenario({ params }) {
-  const session = await getServerSession(authOptions);
+  const session = await getSession();
   if(session && session.user){
     return (
       <Scenario 

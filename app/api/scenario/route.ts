@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from "next-auth";
-import  authOptions  from '../../lib/configs/auth/authOptions';
+import { getSession } from '../../lib/authenticate';
 
 import { getObject, deleteObject, putObject } from '../../lib/db';
 
 // fetch scenario
 export async function GET(request: NextRequest, response: NextResponse) {
-  const session = await getServerSession(authOptions)
+  const session = await getSession();
   if(session && session.user){
     if(request.nextUrl.searchParams.get('filename')) {
       const els = await getObject(session.user.name, request.nextUrl.searchParams.get('filename'));
@@ -26,7 +25,7 @@ export async function GET(request: NextRequest, response: NextResponse) {
 
 // Delete Scenario
 export async function DELETE(request: NextRequest, response: NextResponse) {
-  const session = await getServerSession(authOptions)
+  const session = await getSession();
   if(session && session.user){
     if(request.nextUrl.searchParams.get('filename')) {
       const els = await deleteObject(session.user.name, request.nextUrl.searchParams.get('filename'));
@@ -46,7 +45,7 @@ export async function DELETE(request: NextRequest, response: NextResponse) {
 
 // Save Scenario
 export async function POST(request: NextRequest, response: NextResponse) {
-  const session = await getServerSession(authOptions);
+  const session = await getSession();
   const scenario = await request.json();
   if(session && session.user){
     if(scenario && scenario.properties && scenario.properties.title && scenario.properties.title.length >0) {

@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from "next-auth";
-import  authOptions  from '../../lib/configs/auth/authOptions';
+import { getSession } from '../../lib/authenticate';
 
 
 export async function POST(request: NextRequest, response: NextResponse) {
-  const session = await getServerSession(authOptions);
+  const session = await getSession();
   if(!session) {
     return NextResponse.json(
       {'error': true, 'message': "Error - User not authenticated."}, {status: 403}
