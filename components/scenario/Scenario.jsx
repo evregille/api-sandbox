@@ -86,10 +86,7 @@ export default function Scenario({ initScenario}){
     }
 
     const onClickSaveScenario = async () => {
-        const { title } = scenario.properties;
-        if(title && title.length > 0)
-            return await saveScenario(scenario);  
-        else return {error: true, message: "Please provide a title to your scenario."}
+        return await saveScenario(scenario); 
     }
     
     return (
