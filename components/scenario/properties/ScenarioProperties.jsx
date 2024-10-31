@@ -10,7 +10,7 @@ import { Message } from '../../messages/messages';
 import CodeEditor from '../blocks/CodeEditor';
 import { Label } from '../../form/form';
 
-export default function ScenarioProperties ({ properties, setProperties, onClickAddBlock, onClickSaveScenario }) {
+export default function ScenarioProperties ({ properties, setProperties, onClickAddBlock, onClickSaveScenario, onClickAddEventsIngestor}) {
     const [actionResponse, setActionResponse ] = useState(undefined);
 
     const handlePropertiesVariablesChange = (updatedContent, previousContent, { contentErrors, patchResult }) => {
@@ -58,11 +58,16 @@ export default function ScenarioProperties ({ properties, setProperties, onClick
                 </div>
                 <div className={classes.row}>
                     <p className={classes.cta}>
-                        <Button
+                        <span><Button
                             onClickMethod={onClickAddBlock}
                         >
-                            Add API Request
-                        </Button> 
+                            + API Block
+                        </Button></span>
+                        <span className={classes.buttons}><Button
+                            onClickMethod={onClickAddEventsIngestor}
+                        >
+                            + Events Ingestor
+                        </Button> </span>
                     </p>
                 </div>
             </div>

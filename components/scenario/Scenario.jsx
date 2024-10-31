@@ -1,12 +1,13 @@
 'use client'
 
 import { useState, useEffect} from 'react'
-import { fetchAPISpec, fetchScenario , metronomeApiRequest, saveScenario } from '../../lib/utils';
+import { fetchAPISpec, fetchScenario , metronomeApiRequest, saveScenario, metronomeBillableMetricGet, metronomeSendEvents} from '../../lib/utils';
 
 import Block from './blocks/Block';
 import ScenarioProperties from './properties/ScenarioProperties';
 import WebhookView from './blocks/WebhookViewer';
 import classes from './Scenario.module.css';
+import Ingestor from './ingestor/Ingestor';
 
 const emptyBlock = {
     apiSpec: undefined,
@@ -21,6 +22,11 @@ const emptyBlock = {
     title: ""
 }
 
+const emptyIngestor= {
+    title: "",
+    billable_metric_id:"",
+}
+
 const emptyProperties = {
     api_key:"",
     title:"",
@@ -28,7 +34,7 @@ const emptyProperties = {
 }
 
 export default function Scenario({ initScenario}){
-    const [scenario , setScenario] = useState( initScenario || { properties: emptyProperties, blocks: [emptyBlock] } );
+    const [scenario , setScenario] = useState( initScenario || { properties: emptyProperties, blocks: [emptyBlock], ingestors:[]  } );
     const [apis, setApis] = useState(undefined);
 
     useEffect(() =>{
@@ -47,16 +53,7 @@ export default function Scenario({ initScenario}){
         })()
     }, [] )
     
-    /* Scenarios Properties Methods */
-    const onClickAddBlock = (e) => {
-        e.preventDefault()
-        setScenario( {...scenario, blocks: [...scenario.blocks, emptyBlock ] })
-    }
-
-    const setProperties = (properties) => {
-        setScenario({ ...scenario, properties })
-    }
-
+    // Blocks Methods
     const sendApiRequest = async (blockIndex, nextPage) => {
         updateBlock({ ...scenario.blocks[blockIndex], response: undefined, }, blockIndex)
         const response = await metronomeApiRequest(scenario.blocks[blockIndex], scenario, nextPage)
@@ -71,7 +68,6 @@ export default function Scenario({ initScenario}){
             setScenario( {...scenario, blocks });
         }
     }
-
     const duplicateBlock = (e, idx) => {
         e.preventDefault();
         const blocks = scenario.blocks;
@@ -85,8 +81,52 @@ export default function Scenario({ initScenario}){
         setScenario({ ...scenario, blocks });   
     }
 
+    // Scenarios Properties Methods 
+    const onClickAddBlock = (e) => {
+        e.preventDefault()
+        setScenario( {...scenario, blocks: [...scenario.blocks, emptyBlock ] })
+    }
     const onClickSaveScenario = async () => {
         return await saveScenario(scenario); 
+    }
+    const setProperties = (properties) => {
+        setScenario({ ...scenario, properties })
+    }
+
+    // Ingestor Methods
+    const onClickAddEventsIngestor = (e) => {
+        e.preventDefault();
+        setScenario( {...scenario, ingestors: [...scenario.ingestors, emptyIngestor ] })
+    }
+    const fetchBillableMetric = async(ingestorIndex) =>{
+        updateIngestor({ ...scenario.ingestors[ingestorIndex], billable_metric: undefined, }, ingestorIndex)
+        let response = await metronomeBillableMetricGet(scenario.ingestors[ingestorIndex].billable_metric_id, scenario.properties.api_key)
+        if(response?.status === 200) {
+            response.result.data.property_filters.forEach((el, i) => {
+                if(el.in_values) response.result.data.property_filters[i] = { ...el, choice: ""}
+                else  response.result.data.property_filters[i] = { ...el, choice: { min: undefined, max: undefined, options: undefined} }
+            })
+        }
+        updateIngestor({ ...scenario.ingestors[ingestorIndex], billable_metric: response, }, ingestorIndex)
+    }
+
+    const sendEvents = async(ingestorIndex) => {
+        const response = await metronomeSendEvents(scenario.ingestors[ingestorIndex].count_events, scenario.ingestors[ingestorIndex].billable_metric.result.data, scenario.ingestors[ingestorIndex].customer_id, scenario.properties.api_key)
+        updateIngestor( {...scenario.ingestors[ingestorIndex], response }, ingestorIndex );
+    }
+
+    const updateIngestor = (newIngestorValue, idx) => {
+        let ingestors = [ ...scenario.ingestors ];
+        ingestors[idx] = newIngestorValue;
+        setScenario({ ...scenario, ingestors });   
+    }
+    const deleteIngestor = (e, idx) => {
+        e.preventDefault();
+        if(scenario.ingestors.length > 0) {
+            const ingestors = scenario.ingestors;
+            ingestors.splice(idx, 1);
+            setScenario( {...scenario, ingestors });
+        }
     }
     
     return (
@@ -96,14 +136,15 @@ export default function Scenario({ initScenario}){
                 onClickAddBlock={onClickAddBlock} 
                 setProperties={setProperties}
                 onClickSaveScenario={onClickSaveScenario}
+                onClickAddEventsIngestor={onClickAddEventsIngestor}
             />
             {apis && scenario && <>
                 {/* blocks */}
                 <div className={classes.blocksContainer}>
                     {scenario.properties && scenario.properties.webhookViewerUrl && scenario.properties.webhookViewerUrl.length >0 && 
-                            <WebhookView
-                                webhookViewerUrl = {scenario.properties.webhookViewerUrl}
-                            ></WebhookView> 
+                        <WebhookView
+                            webhookViewerUrl = {scenario.properties.webhookViewerUrl}
+                        ></WebhookView> 
                     }
                     {scenario.blocks.map((block, idx) => {
                         return (
@@ -117,6 +158,19 @@ export default function Scenario({ initScenario}){
                                 deleteBlock={deleteBlock} 
                                 updateBlock = {updateBlock} 
                                 duplicateBlock = {duplicateBlock}  
+                            />
+                        )
+                    })}
+                    {scenario.ingestors && scenario.ingestors.length >0 && scenario.ingestors.map((ingestor, idx) => {
+                        return (
+                            <Ingestor
+                                key={idx}
+                                ingestor={ingestor}
+                                fetchBillableMetric={fetchBillableMetric}
+                                ingestorIndex= {idx}
+                                updateIngestor ={updateIngestor}
+                                sendEvents={sendEvents}
+                                deleteIngestor={deleteIngestor}
                             />
                         )
                     })}
