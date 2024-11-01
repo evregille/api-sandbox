@@ -2,6 +2,7 @@
 
 import { useState, useEffect} from 'react'
 import { fetchAPISpec, fetchScenario , metronomeApiRequest, saveScenario, metronomeBillableMetricGet, metronomeSendEvents} from '../../lib/utils';
+import { calculateTimePickerDate } from '../../lib/helper';
 
 import Block from './blocks/Block';
 import ScenarioProperties from './properties/ScenarioProperties';
@@ -104,14 +105,21 @@ export default function Scenario({ initScenario}){
         if(response?.status === 200) {
             response.result.data.property_filters.forEach((el, i) => {
                 if(el.in_values) response.result.data.property_filters[i] = { ...el, choice: ""}
-                else  response.result.data.property_filters[i] = { ...el, choice: { min: undefined, max: undefined, options: undefined} }
+                else  response.result.data.property_filters[i] = { ...el, choice: { min: 0, max: 1000, options: undefined} }
             })
         }
-        updateIngestor({ ...scenario.ingestors[ingestorIndex], billable_metric: response, }, ingestorIndex)
+        updateIngestor({ ...scenario.ingestors[ingestorIndex], billable_metric: response, timestamp_end: calculateTimePickerDate(0), timestamp_start: calculateTimePickerDate(34) }, ingestorIndex)
     }
 
     const sendEvents = async(ingestorIndex) => {
-        const response = await metronomeSendEvents(scenario.ingestors[ingestorIndex].count_events, scenario.ingestors[ingestorIndex].billable_metric.result.data, scenario.ingestors[ingestorIndex].customer_id, scenario.properties.api_key)
+        const response = await metronomeSendEvents(
+            scenario.ingestors[ingestorIndex].count_events, 
+            scenario.ingestors[ingestorIndex].billable_metric.result.data, 
+            scenario.ingestors[ingestorIndex].customer_id, 
+            scenario.properties.api_key,
+            scenario.ingestors[ingestorIndex].timestamp_start,
+            scenario.ingestors[ingestorIndex].timestamp_end,
+        )
         updateIngestor( {...scenario.ingestors[ingestorIndex], response }, ingestorIndex );
     }
 

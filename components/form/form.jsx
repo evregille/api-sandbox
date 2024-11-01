@@ -21,17 +21,18 @@ export function Select({ label, selectedValue, onChangeMethod, options, id}){
     )
 }
 
-export function Label({ children }){
+export function Label({ labelSize, children }){
+    console.log(labelSize)
     return (
         <div className={classes.container}>
-            <label>{children}</label>
+            <label><span className={`${labelSize && labelSize === 'small' ? classes.labelSmall : ''}`}>{children}</span></label>
         </div>)
 }
 
-export function Input({ label, selectedValue, onChangeMethod, id, type, countRows}){
+export function Input({ label, selectedValue, onChangeMethod, id, type, countRows, labelSize}){
     return (
         <div className={classes.container}>
-             <Label>{label}</Label>
+             <Label labelSize={labelSize}>{label}</Label>
             {
                 countRows && <textarea 
                     name={id}
@@ -55,6 +56,25 @@ export function Input({ label, selectedValue, onChangeMethod, id, type, countRow
         </div>
     )
 }
+
+export function DatePicker({ label, selectedValue, onChangeMethod, id, min, max }){
+    return (
+        <div className={classes.container}>
+            <Label>{label}</Label>
+            <input 
+                className={classes.datePicker}
+                name={id}
+                id={id}
+                value={ selectedValue }
+                onChange={ onChangeMethod }
+                type= {'date'}
+                min={min}
+                max={max}
+            /> 
+        </div>
+    )
+}
+
 
 export function CheckBoxList({list, onClickCheckBox}){
     return(

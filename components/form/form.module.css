@@ -43,3 +43,11 @@
 .required {
     color: #d15454;
 }
+
+.labelSmall {
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+.datePicker::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
