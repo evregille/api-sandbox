@@ -108,7 +108,7 @@ export default function Scenario({ initScenario}){
                 else  response.result.data.property_filters[i] = { ...el, choice: { min: 0, max: 1000, options: undefined} }
             })
         }
-        updateIngestor({ ...scenario.ingestors[ingestorIndex], billable_metric: response, timestamp_end: calculateTimePickerDate(0), timestamp_start: calculateTimePickerDate(34) }, ingestorIndex)
+        updateIngestor({ ...scenario.ingestors[ingestorIndex], billable_metric: response, timestamp_end: calculateTimePickerDate(0), timestamp_start: calculateTimePickerDate(33) }, ingestorIndex)
     }
 
     const sendEvents = async(ingestorIndex) => {

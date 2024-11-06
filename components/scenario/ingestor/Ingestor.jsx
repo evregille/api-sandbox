@@ -136,7 +136,7 @@ export default function Ingestor ( { ingestor, updateIngestor, ingestorIndex, fe
                         label={"Start"}
                         selectedValue={ingestor.timestamp_start}
                         onChangeMethod={e => updateIngestor({...ingestor, timestamp_start: e.target.value }, ingestorIndex)}
-                        min={calculateTimePickerDate(34)}
+                        min={calculateTimePickerDate(33)}
                         max={calculateTimePickerDate(0)}
                     />
                     <DatePicker 
@@ -144,7 +144,7 @@ export default function Ingestor ( { ingestor, updateIngestor, ingestorIndex, fe
                         label={"End"}
                         selectedValue={ingestor.timestamp_end}
                         onChangeMethod={e => updateIngestor({...ingestor, timestamp_end: e.target.value }, ingestorIndex)}
-                        min={calculateTimePickerDate(34)}
+                        min={calculateTimePickerDate(33)}
                         max={calculateTimePickerDate(0)}
                     />
                 </div>
