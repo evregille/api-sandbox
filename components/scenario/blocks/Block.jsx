@@ -166,7 +166,7 @@ export default function Block ( { emptyBlock, apiBlock,  blockIndex, apis, delet
                         { apiBlock.path && apiBlock.method && <>
                             <Label >API Description</Label>
                             <span className={classes.summary}>
-                                {apis.paths[apiBlock.path][apiBlock.method].description}
+                                {apis.paths[apiBlock.path][apiBlock.method]?.description}
                             </span>
                         </>}
                     </div>

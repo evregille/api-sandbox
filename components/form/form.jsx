@@ -22,7 +22,6 @@ export function Select({ label, selectedValue, onChangeMethod, options, id}){
 }
 
 export function Label({ labelSize, children }){
-    console.log(labelSize)
     return (
         <div className={classes.container}>
             <label><span className={`${labelSize && labelSize === 'small' ? classes.labelSmall : ''}`}>{children}</span></label>
