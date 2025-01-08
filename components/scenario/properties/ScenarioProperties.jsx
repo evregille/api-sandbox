@@ -9,8 +9,17 @@ import { Input } from '../../form/form';
 import { Message } from '../../messages/messages';
 import CodeEditor from '../blocks/CodeEditor';
 import { Label } from '../../form/form';
+import { Select } from '../../form/form';
 
-export default function ScenarioProperties ({ properties, setProperties, onClickAddBlock, onClickSaveScenario, onClickAddEventsIngestor}) {
+export default function ScenarioProperties ({ 
+    properties, 
+    setProperties, 
+    onSelectApiType,
+    api_type,
+    onClickAddBlock, 
+    onClickSaveScenario, 
+    onClickAddEventsIngestor
+}) {
     const [actionResponse, setActionResponse ] = useState(undefined);
 
     const handlePropertiesVariablesChange = (updatedContent, previousContent, { contentErrors, patchResult }) => {
@@ -72,6 +81,15 @@ export default function ScenarioProperties ({ properties, setProperties, onClick
                 </div>
             </div>
             <div className={`${classes.column} ${classes.col2}`}>
+                <div className={classes.row}>
+                    <Select 
+                        label="Contracts or Plans API" 
+                        selectedValue={api_type} 
+                        onChangeMethod={onSelectApiType}
+                        options={["contracts","plans"]}
+                        id={"api_type"}
+                    />
+                </div>
                 <div className={classes.row}>
                     <Label>Scenario Variables</Label>
                 </div>

@@ -37,13 +37,14 @@ const emptyProperties = {
 export default function Scenario({ initScenario}){
     const [scenario , setScenario] = useState( initScenario || { properties: emptyProperties, blocks: [emptyBlock], ingestors:[]  } );
     const [apis, setApis] = useState(undefined);
+    const [ api_type , setApiMode ] = useState('contracts')
 
     useEffect(() =>{
         (async () => {
-            const response = await fetchAPISpec();
+            const response = await fetchAPISpec(api_type);
             if(!response.error) setApis(response)
         })()
-    }, [] )
+    }, [ api_type ] )
 
     useEffect(() =>{
         (async () => {
@@ -137,10 +138,15 @@ export default function Scenario({ initScenario}){
         }
     }
     
+    const onSelectApiType = (e) => {
+        setApiMode(e.target.value)
+    }
     return (
         <div className={classes.scenario}>
             <ScenarioProperties 
                 properties={scenario.properties} 
+                onSelectApiType = {onSelectApiType}
+                api_type={api_type}
                 onClickAddBlock={onClickAddBlock} 
                 setProperties={setProperties}
                 onClickSaveScenario={onClickSaveScenario}
