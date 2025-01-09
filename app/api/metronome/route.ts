@@ -29,6 +29,7 @@ export async function POST(request: NextRequest, response: NextResponse) {
     }
   }
   try{
+    console.log('requestBody', requestBody)
     const resp = await fetch(endpoint, {
       method: method,
       headers: {
@@ -37,11 +38,19 @@ export async function POST(request: NextRequest, response: NextResponse) {
       },
       body: requestBody ? JSON.stringify(requestBody) : (method.toLowerCase() === 'post') ? "{}" : undefined
     });
-    const json = await resp.json();
-    return NextResponse.json( {
-        status: resp.status,
-        result : json
-    });
+    try {
+      const json = await resp.json();
+      return NextResponse.json( {
+          status: resp.status,
+          result : json
+      });
+    }
+    catch {
+      return NextResponse.json( {
+        status: resp.status
+      });
+    }
+    
   }catch (error) {
     return NextResponse.json(
       { error: true, errorMessage: `Error API Request ${JSON.stringify(error)}`}
