@@ -13,7 +13,12 @@ import Tooltip from '../../tooltip/Tooltip';
 import classes from './Block.module.css';
 
 
-export default function Block ( { emptyBlock, apiBlock,  blockIndex, apis, deleteBlock, updateBlock, duplicateBlock, sendApiRequest }){
+export default function Block ( { 
+    emptyBlock, 
+    apiBlock,  
+    blockIndex, 
+    apis,
+    deleteBlock, updateBlock, duplicateBlock, sendApiRequest }){
     const [ pathsFiltered , setPathsFiltered] = useState(Object.keys(apis.paths));
     const [ methodsFiltered, setMethodsFiltered ] = useState(apiBlock.path && apiBlock.path.length > 0 ? Object.keys(apis.paths[apiBlock.path]) : []);
 
