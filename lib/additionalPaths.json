@@ -1,0 +1,90 @@
+
+{
+    "/invoices/billingProvider": {
+        "post": {
+            "description": "Create or Update the external billing provider for the invoice",
+            "operationId": "billingProvider",
+            "summary": "Create billingProvider",
+            "tags": [
+                "Invoices"
+            ],
+            "requestBody": {
+                "description": "The details of the billing provider",
+                "content": {
+                    "application/json": {
+                        "example": [{
+                            "billing_provider_invoice_id":"abc123",
+                            "invoice_id":"0f99662b-30ac-53ac-96d7-93ec1db95f83",
+                            "billing_provider": "netsuite",
+                            "issued_at":"2025-03-09T00:00:00.000Z",
+                            "external_status": "FINALIZED"
+                        }],
+                        "schema": {
+                            "type": "array",
+                            "items":{
+                                "type": "object",
+                                "required": [
+                                    "invoice_id",
+                                    "issued_at",
+                                    "billing_provider",
+                                    "external_status"
+                                ],
+                                "properties":{
+                                    "invoice_id": {
+                                        "type": "string",
+                                        "description": "Metronome invoice ID"
+                                    },
+                                    "issued_at": {
+                                        "type": "string",
+                                        "description": "Current date and time in ISO 8601 format"
+                                    },
+                                    "billing_provider": {
+                                        "type": "string",
+                                        "description": "The billing provider to use for the invoice",
+                                        "enum": [
+                                        "netsuite",
+                                        "stripe",
+                                        "custom",
+                                        "quickbooks_online"
+                                        ]
+                                    },
+                                    "billing_provider_invoice_id": {
+                                        "type": "string",
+                                        "description": "The billing provider invoice ID"
+                                    },
+                                    "billing_provider_error": {
+                                        "type": "string",
+                                        "description": "The billing provider error message"
+                                    },
+                                    "billing_provider_sales_order_id": {
+                                        "type": "string",
+                                        "description": "The billing provider sales order id"
+                                    },
+                                    "external_status": {
+                                        "type": "string",
+                                        "description": "The billing provider status of the invoice",
+                                        "enum": [
+                                            "DRAFT",
+                                            "FINALIZED",
+                                            "PAID",
+                                            "UNCOLLECTIBLE",
+                                            "VOID",
+                                            "DELETED",
+                                            "PAYMENT_FAILED",
+                                            "INVALID_REQUEST_ERROR",
+                                            "SKIPPED"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+    
+                }
+            }
+        }
+    }
+}
+
+
+
