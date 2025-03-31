@@ -11,7 +11,7 @@ export async function POST(request: NextRequest, response: NextResponse) {
   }
 
   const { api_key,billable_metric_id } = await request.json();
-  let endpoint = `${process.env.METRONOME_BASE_API_URL}/billable-metrics/${billable_metric_id}`;
+  let endpoint = `${process.env.METRONOME_BASE_API_URL}/v1/billable-metrics/${billable_metric_id}`;
   try{
     const resp = await fetch(endpoint, {
       method: "GET",

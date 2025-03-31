@@ -11,7 +11,7 @@ export async function POST(request: NextRequest, response: NextResponse) {
   }
 
   const { api_key, events } = await request.json();
-  let endpoint = `${process.env.METRONOME_BASE_API_URL}/ingest`;
+  let endpoint = `${process.env.METRONOME_BASE_API_URL}/v1/ingest`;
 
   try{
     const resp = await fetch(endpoint, {

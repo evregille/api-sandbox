@@ -3,7 +3,13 @@
 import { useState , useEffect} from 'react';
 
 import CodeEditor from './CodeEditor';
-import { createAPIParametersList , updateAPIParameters, filterPathsList, convertCurlCommand, goToNextPage } from '../../../lib/helper';
+import { 
+    createAPIParametersList , 
+    updateAPIParameters, 
+    filterPathsList,
+    convertCurlCommand, 
+    goToNextPage, 
+    convertPathUrl } from '../../../lib/helper';
 
 import {BlockNavBar} from './BlockNavBar';
 import Button from '../../button/Button';
@@ -20,7 +26,9 @@ export default function Block ( {
     apis,
     deleteBlock, updateBlock, duplicateBlock, sendApiRequest }){
     const [ pathsFiltered , setPathsFiltered] = useState(Object.keys(apis.paths));
-    const [ methodsFiltered, setMethodsFiltered ] = useState(apiBlock.path && apiBlock.path.length > 0 ? Object.keys(apis.paths[apiBlock.path]) : []);
+    console.log('apiBlock', apiBlock)
+    console.log('apis', apis)
+    const [ methodsFiltered, setMethodsFiltered ] = useState(apiBlock.path && apiBlock.path.length > 0 ? Object.keys(apis.paths[convertPathUrl(apiBlock.path)]) : []);
 
     const [ isParamsDocVisible, setIsParamsDocVisible ] = useState(true);
     const [ isBodyDocVisible, setIsBodyDocVisible ] = useState(true);
