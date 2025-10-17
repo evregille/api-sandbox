@@ -29,15 +29,39 @@
 .container input:focus,
 .container textarea:focus,
 .container select:focus {
-    outline-color:  #385a22;
+    outline: none;
+    border-color: #48732c;
     background-color: #1f252d;
+    box-shadow: 0 0 0 3px rgba(72, 115, 44, 0.1);
+}
+
+/* CheckBoxList container */
+.checkboxList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Individual checkbox item */
+.checkboxItem {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.checkboxItem input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    flex-shrink: 0;
 }
 
 .labelCheckbox{
     font-size: 0.8rem;
     font-family: 'Montserrat', sans-serif;
     color: #ddd6cb;
-    margin-left: 0.5rem
+    margin-left: 0;
+    flex: 1;
 }
 
 .required {

@@ -19,7 +19,7 @@ export default function Header(){
                     alt="Metronome"
                     priority
                 />
-                API Sandbox
+                Metronome API Sandbox
             </Link>
             <nav className={classes.nav}>
                 <ul>

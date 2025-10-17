@@ -1,91 +1,131 @@
 .ingestor {
-    width:35rem;
+    width: 35rem;
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     justify-content: space-between; 
     height: 100%;
-    /* min-height: rem; */
-    border-radius: 4px;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
     overflow: hidden;
-    transition: all 0.3s ease-in-out;
-    color: #ddd6cb;
-    background: linear-gradient(90deg, #1c1a21, #1a1622);
-  }
+    transition: all var(--transition-normal);
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
   
   .headerText {
     padding: 0.5rem 1rem 0 1rem;
   }
   
-  .success {
-    border-top: 5px solid #385a22 ;
-  }
+.success {
+  border-left: 4px solid var(--accent-success);
+  background: linear-gradient(135deg, var(--bg-card), rgba(16, 185, 129, 0.05));
+}
+
+.error {
+  border-left: 4px solid var(--accent-error);
+  background: linear-gradient(135deg, var(--bg-card), rgba(239, 68, 68, 0.05));
+}
+.blockLink {
+  color: #48732c;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.blockLink:hover {
+  color: #385a22;
+}
+
+.content {
+  display: flex; 
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  flex: 1;
+}
   
-  .error {
-    border-top: 5px solid red ;
-  }
-  .blockLink {
-    color: #385a22
-  }
+.summary {
+  display: flex; 
+  width: 100%;
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  background: var(--bg-tertiary);
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary);
+}
+
+.actions {
+  padding: 1rem;
+  text-align: right;
+  border-top: 1px solid var(--border-primary);
+  background: var(--bg-card);
+}
   
-  .content {
-    display: flex; 
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-  }
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, #385a22,#48732c ) !important;
+  color: white;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+}
+
+.actions a:hover,
+.actions a:active {
+  background: linear-gradient(90deg, #385a22,#48732c ) !important;
+}
+
+/* Ensure button maintains green background regardless of ingestor state */
+.success .actions a,
+.error .actions a,
+.success .actions a:hover,
+.error .actions a:hover,
+.success .actions a:active,
+.error .actions a:active {
+  background: linear-gradient(90deg, #385a22,#48732c ) !important;
+}
   
-  .summary {
-    display: flex; 
-    width: 100%;
-    text-align: left;
-    font-size: 0.75rem;
-  }
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.rowTitle {
+  margin-top: 0;
+}
+
+.row .container {
+  width: 100%;
+}
   
-  .actions {
-    padding: 1rem;
-    text-align: right;
-  }
-  
-  .actions a {
-    display: inline-block;
-    margin-top: 1rem;
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    background: linear-gradient(90deg, #385a22,#48732c );
-    color: #ffffff;
-    font-weight: bold;
-    text-decoration: none;
-  }
-  
-  .actions a:hover,
-  .actions a:active {
-    background: linear-gradient(90deg, #385a22,#48732c );
-    box-shadow: 0 0 12px rgba(242, 100, 18, 0.8);
-  }
-  
-  .row {
-    display: flex;
-    gap: 1rem;
-    margin: 0.5rem;
-    margin-top: 1.5rem;
-  }
-  .rowTitle {
-    margin-top: 1rem;
-  }
-  
-  .row .container {
-    width: 100%;
-  }
-  
-  .actions {
-    text-align: right;
-  }
-  
-  .next {
-    margin-left: 1rem;
-  }
+.next {
+  margin-left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, #385a22, #48732c) !important;
+  color: white;
+  transition: all var(--transition-fast);
+}
+
+.next:hover {
+  background: linear-gradient(90deg, #385a22, #48732c) !important;
+}
 
   .list {
     width: 250%;

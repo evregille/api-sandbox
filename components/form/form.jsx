@@ -77,7 +77,7 @@ export function DatePicker({ label, selectedValue, onChangeMethod, id, min, max 
 
 export function CheckBoxList({list, onClickCheckBox}){
     return(
-        <div>
+        <div className={classes.checkboxList}>
             {list && list.map((l, idx) => {
                 return (
                     <CheckBox 
@@ -96,7 +96,7 @@ export function CheckBoxList({list, onClickCheckBox}){
 
 function CheckBox({id, value, checked, required, onClickCheckBox}){
     return (
-        <div>
+        <div className={classes.checkboxItem}>
             <input 
                 type="checkbox" 
                 id={id} 

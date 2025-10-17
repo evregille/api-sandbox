@@ -10,7 +10,17 @@ export async function POST(request: NextRequest, response: NextResponse) {
   }
 
   const { api_key, path, method, requestParams, requestBody ,apiSpec } = await request.json();
+  
+  // Check if base URL is configured
+  if (!process.env.METRONOME_BASE_API_URL) {
+    return NextResponse.json(
+      { error: true, errorMessage: "METRONOME_BASE_API_URL environment variable not configured"}, 
+      {status: 500}
+    );
+  }
+  
   let endpoint = `${process.env.METRONOME_BASE_API_URL}${path}`;
+  console.log('Making request to:', endpoint);
 
   if(requestParams){
     if(apiSpec.parameters){
@@ -29,15 +39,23 @@ export async function POST(request: NextRequest, response: NextResponse) {
     }
   }
   try{
-    console.log('requestBody', requestBody)
+    // Create an AbortController for timeout
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
+    
+    console.log('Starting fetch request...');
     const resp = await fetch(endpoint, {
       method: method,
       headers: {
         "Content-Type": "application/json",
         "Authorization" : `Bearer ${api_key}`
       },
-      body: requestBody ? JSON.stringify(requestBody) : (method.toLowerCase() === 'post') ? "{}" : undefined
+      body: requestBody ? JSON.stringify(requestBody) : (method.toLowerCase() === 'post') ? "{}" : undefined,
+      signal: controller.signal
     });
+    
+    clearTimeout(timeoutId);
+    console.log('Fetch completed, status:', resp.status);
     try {
       const json = await resp.json();
       return NextResponse.json( {
@@ -52,8 +70,18 @@ export async function POST(request: NextRequest, response: NextResponse) {
     }
     
   }catch (error) {
+    console.error('API request error:', error);
+    
+    if (error.name === 'AbortError') {
+      return NextResponse.json(
+        { error: true, errorMessage: "Request timeout - the API call took too long to respond"},
+        {status: 408}
+      );
+    }
+    
     return NextResponse.json(
-      { error: true, errorMessage: `Error API Request ${JSON.stringify(error)}`}
+      { error: true, errorMessage: `Error API Request: ${error.message}`},
+      {status: 500}
     )
   }
 }

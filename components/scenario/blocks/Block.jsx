@@ -32,6 +32,7 @@ export default function Block ( {
 
     const [ isParamsDocVisible, setIsParamsDocVisible ] = useState(true);
     const [ isBodyDocVisible, setIsBodyDocVisible ] = useState(true);
+    const [ isDescriptionVisible, setIsDescriptionVisible ] = useState(false);
  
     // initiate if any values passed
     useEffect( () => {
@@ -41,6 +42,40 @@ export default function Block ( {
         if(apiBlock && apiBlock.objectType && apiBlock.path)
             setMethodsFiltered( Object.keys(apis.paths[apiBlock.path]));
     }, [apiBlock]);
+
+    // Auto-select first method when methods list changes
+    useEffect(() => {
+        if (methodsFiltered.length > 0 && (!apiBlock.method || !methodsFiltered.includes(apiBlock.method))) {
+            // Only auto-select if we have a valid path and the method is not already set correctly
+            if (apiBlock.path && apiBlock.path.length > 0) {
+                // Simulate the method selection to properly initialize all API spec data
+                const selectedMethod = methodsFiltered[0];
+                const data = apis.paths[apiBlock.path][selectedMethod];
+                let parameters = undefined, parametersProperties = undefined ;
+                
+                if(data.parameters && data.parameters.length > 0) {
+                    parameters = data.parameters.map( p => {return { [p.name] : p.example } })
+                        .reduce((r, c) => {
+                            for(var key in c) {
+                                if (c.hasOwnProperty(key)) r[key] = c[key];
+                            }
+                            return r;
+                        }, {});
+                    parametersProperties = data.parameters
+                }
+                
+                updateBlock({
+                    ...apiBlock, 
+                    method: selectedMethod, 
+                    apiSpec: data,
+                    requestParams: JSON.stringify(parameters), 
+                    requestBody: data.requestBody && (data.requestBody["content"]["application/json"]["schema"]["properties"] || data.requestBody["content"]["application/json"]["schema"]["items"]) ?  (data.requestBody["content"]["application/json"]["example"] ? JSON.stringify(data.requestBody["content"]["application/json"]["example"]) : JSON.stringify({})) : undefined,
+                    requestBodyProperties: data.requestBody && (data.requestBody["content"]["application/json"]["schema"]["properties"] || data.requestBody["content"]["application/json"]["schema"]["items"]) ? data.requestBody["content"]["application/json"]["schema"] : undefined,
+                    requestParamsProperties: parametersProperties, 
+                }, blockIndex);
+            }
+        }
+    }, [methodsFiltered, apiBlock.path]);
 
     const listParametersBody = createAPIParametersList(apiBlock.requestBody, apiBlock.requestBodyProperties);
     const listParametersURL = createAPIParametersList(apiBlock.requestParams, apiBlock.requestParamsProperties);
@@ -64,6 +99,13 @@ export default function Block ( {
         sendApiRequest(blockIndex)
     }
 
+    const handleResetResponse = () => {
+        updateBlock({
+            ...apiBlock,
+            response: undefined
+        }, blockIndex)
+    }
+
     const handleBodyRequestChange =  (updatedContent, previousContent, { contentErrors, patchResult }) => {
         updateBlock({...apiBlock, requestBody: updatedContent.text}, blockIndex)
     }
@@ -78,6 +120,10 @@ export default function Block ( {
 
     const handleShowBodyDocClick = () => {
         setIsBodyDocVisible(!isBodyDocVisible);
+    }
+
+    const handleShowDescriptionClick = () => {
+        setIsDescriptionVisible(!isDescriptionVisible);
     }
     const exportCurlCommand = (e) => {
         const response = convertCurlCommand(apiBlock);
@@ -177,10 +223,12 @@ export default function Block ( {
                 <div className={classes.row}>
                     <div>
                         { apiBlock.path && apiBlock.method && <>
-                            <Label >API Description</Label>
-                            <span className={classes.summary}>
-                                {apis.paths[apiBlock.path][apiBlock.method]?.description}
-                            </span>
+                            <Label>API Description <a className={"blockLink"} onClick={ handleShowDescriptionClick }>{ isDescriptionVisible ? '(HIDE)' : '(SHOW)' }</a></Label>
+                            { isDescriptionVisible &&
+                                <span className={classes.summary}>
+                                    {apis.paths[apiBlock.path][apiBlock.method]?.description}
+                                </span>
+                            }
                         </>}
                     </div>
                 </div> 
@@ -247,16 +295,42 @@ export default function Block ( {
                 <div className={classes.row}>
                     { apiBlock.response && Object.keys(apiBlock.response).length > 0 &&
                         <div className={classes.container}>
-                            <Label>API Response 
-                            { 
-                                apiBlock.response.result && apiBlock.response.result.next_page && 
-                                    <span className={classes.next}><Tooltip tooltipText={"go to next page"}><Icon
-                                        onClickMethod={ () => { sendApiRequest( blockIndex, apiBlock.response.result.next_page ) } }
-                                        iconClassName="fa fa-fw fa-forward" 
-                                        iconSize="small"
-                                    /></Tooltip></span>
-                            }
-                            </Label>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                                <Label>API Response</Label>
+                                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                                    { 
+                                        apiBlock.response.result && apiBlock.response.result.next_page && 
+                                            <span className={classes.next}><Tooltip tooltipText={"go to next page"}><Icon
+                                                onClickMethod={ () => { sendApiRequest( blockIndex, apiBlock.response.result.next_page ) } }
+                                                iconClassName="fa fa-fw fa-forward" 
+                                                iconSize="small"
+                                            /></Tooltip></span>
+                                    }
+                                    <button 
+                                        onClick={handleResetResponse} 
+                                        style={{ 
+                                            padding: '0.25rem 0.5rem', 
+                                            fontSize: '0.75rem', 
+                                            background: 'transparent', 
+                                            border: '1px solid var(--border-secondary)', 
+                                            borderRadius: 'var(--radius-sm)', 
+                                            color: 'var(--text-secondary)', 
+                                            cursor: 'pointer',
+                                            transition: 'all var(--transition-fast)'
+                                        }}
+                                        onMouseEnter={(e) => {
+                                            e.target.style.background = 'var(--bg-tertiary)';
+                                            e.target.style.color = 'var(--text-primary)';
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            e.target.style.background = 'transparent';
+                                            e.target.style.color = 'var(--text-secondary)';
+                                        }}
+                                    >
+                                        Reset
+                                    </button>
+                                </div>
+                            </div>
                             <CodeEditor
                                 content={{ json: apiBlock.response }}
                                 readOnly={ true }

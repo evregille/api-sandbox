@@ -3,6 +3,7 @@ import Footer from "../components/footer/Footer";
 import "./globals.css";
 import SessionProvider from "./SessionProvider";
 import { getServerSession } from "next-auth";
+import authOptions from "./lib/configs/auth/authOptions";
 
 export const metadata = {
   title: "Gnomes API Sandbox App",
@@ -10,7 +11,7 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const session = await getServerSession()
+  const session = await getServerSession(authOptions)
   return (
     <html lang="en">
       <head>

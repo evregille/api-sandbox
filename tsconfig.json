@@ -20,14 +20,16 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "target": "ES2017"
   },
   "include": [
     "next-env.d.ts",
     ".next/types/**/*.ts",
     "**/*.ts",
-    "**/*.tsx"
-, "app/api/scenarios/get.js"  ],
+    "**/*.tsx",
+    "app/api/scenarios/get.js"
+  ],
   "exclude": [
     "node_modules"
   ]

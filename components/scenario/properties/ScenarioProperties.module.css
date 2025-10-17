@@ -1,39 +1,118 @@
 .properties {
-  display: flex;
-  /* flex-direction: row; */
-  /* justify-content: space-between;  */
-  max-height: 25rem;
-  min-width: 35rem;
-  border-radius: 4px;
-  box-shadow: 0 0 12px rgba(254, 222, 222, 0.3);
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
-  overflow-y: scroll;
-  transition: all 0.3s ease-in-out;
-  color: #ddd6cb;
-  background: linear-gradient(90deg, #1c1a21, #1a1622);
+  transition: all var(--transition-normal);
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-.column{
+.properties:hover {
+  border-color: var(--border-secondary);
+  box-shadow: var(--shadow-lg);
+}
+
+.column {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.col1 {
+  background: var(--bg-tertiary);
+  border-right: 1px solid var(--border-primary);
+}
+
+.col2 {
+  background: var(--bg-tertiary);
+  border-right: 1px solid var(--border-primary);
+}
+
+.col3 {
+  background: var(--bg-secondary);
   padding: 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
 }
-.col1{
-  width: 40%;
-}
-.col2{
-  width: 50%;
-}
-.col3{
-  width: 10%;
-}
+
 .row {
   display: flex;
-  gap: 1rem;
-  margin: 0.5rem;
-  width:100%;
-  margin-bottom: 1.5rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
 }
 
-
 .buttons {
-  margin-left: 1rem;
+  display: flex;
+  flex-direction: row !important;
+  gap: 0.75rem;
+  width: 100%;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+/* Override cta class to keep buttons in a row */
+.cta {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+  flex-wrap: nowrap !important;
+}
+
+/* Make API Block button wider and same height */
+.cta span:first-child button {
+  min-width: 140px;
+  padding: 0.75rem 1.5rem;
+  height: 48px;
+}
+
+/* Ensure Events Ingestor button has same height */
+.cta span:last-child button {
+  height: 48px;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .properties {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .col1, .col2, .col3 {
+    border-right: none;
+    border-bottom: 1px solid var(--border-primary);
+  }
+  
+  .col3 {
+    border-bottom: none;
+    flex-direction: row;
+    justify-content: center;
+    padding: 1.5rem 2rem;
+  }
+  
+  .buttons {
+    flex-direction: row !important;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .column {
+    padding: 1.5rem;
+  }
+  
+  .col3 {
+    padding: 1rem;
+  }
 }
