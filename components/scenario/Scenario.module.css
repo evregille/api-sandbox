@@ -144,6 +144,16 @@
   margin-top: 0.5rem;
   padding: 0;
   align-items: flex-start;
+  /* Hide scrollbar but keep scroll functionality */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+  /* Prevent scroll from interfering with browser navigation */
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+}
+
+.blocksContainer::-webkit-scrollbar {
+  display: none; /* WebKit browsers (Chrome, Safari, Edge) */
 }
 
 /* Modern animations */

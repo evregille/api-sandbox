@@ -2,20 +2,31 @@
     background: linear-gradient(90deg, #385a22,#48732c ) !important;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius-md);
     margin-right: 0.75rem;
     color: white;
     cursor: pointer;
     transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .icon:hover {
     background: linear-gradient(90deg, #385a22,#48732c ) !important;
+    opacity: 1 !important;
+    color: white !important;
 }
 .small {
-    font-size: 1.1rem;
+    font-size: 1rem;
+    padding: 0.5rem;
+    height: 2rem;
+    width: 2rem;
 }
 
 .large {
     font-size: 1.5rem;
+    height: 48px;
+    width: 48px;
+    padding: 0;
 }

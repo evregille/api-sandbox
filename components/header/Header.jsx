@@ -8,6 +8,8 @@ import NavLink from './NavLink';
 
 import { useSession, signIn, signOut } from 'next-auth/react';
 import Button from '../button/Button';
+import Icon from '../icon/Icon';
+import Tooltip from '../tooltip/Tooltip';
 
 export default function Header(){
     const { data: session } = useSession()
@@ -24,10 +26,15 @@ export default function Header(){
             <nav className={classes.nav}>
                 <ul>
                     <li>
-                        <NavLink path='/scenario' name='New Scenario' />
+                        <NavLink path='/scenarios' name='Saved Scenarios' />
                     </li>
                     <li>
-                        <NavLink path='/scenarios' name='Scenarios' />
+                        <Tooltip tooltipText={"Help"}>
+                            <Icon 
+                                onClickMethod={() => {window.open("https://www.notion.so/teammetronome/Tool-Api-Sandbox-10a606305b6d80fcafb8cf3747498aa7", '_blank').focus();}} 
+                                iconClassName={"fa fa-fw fa-question"} 
+                            />
+                        </Tooltip>
                     </li>
                     <li>
                         <Button onClickMethod={() => {

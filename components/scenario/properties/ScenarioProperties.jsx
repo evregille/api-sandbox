@@ -10,6 +10,9 @@ import { Message } from '../../messages/messages';
 import CodeEditor from '../blocks/CodeEditor';
 import { Label } from '../../form/form';
 import { Select } from '../../form/form';
+import Icon from '../../icon/Icon';
+import Tooltip from '../../tooltip/Tooltip';
+import formClasses from '../../form/form.module.css';
 
 export default function ScenarioProperties ({ 
     properties, 
@@ -42,13 +45,25 @@ export default function ScenarioProperties ({
                     />    
                 </div>
                 <div className={classes.row}>   
-                    <Input 
-                        id={"api_key"}
-                        label={"API Key (only sandbox should be used)"}
-                        selectedValue={ properties.api_key }
-                        onChangeMethod={ handlePropertiesChange }
-                        type="password"
-                    />
+                    <div className={formClasses.container}>
+                        <label htmlFor="api_key">
+                            API Key <span style={{ 
+                                color: '#f59e0b', 
+                                backgroundColor: 'rgba(245, 158, 11, 0.1)', 
+                                padding: '0.125rem 0.375rem', 
+                                borderRadius: 'var(--radius-sm)', 
+                                fontSize: '0.75rem',
+                                fontWeight: '600',
+                                marginLeft: '0.5rem'
+                            }}>⚠️ only sandbox should be used</span>
+                        </label>
+                        <input
+                            id="api_key"
+                            type="password"
+                            value={properties.api_key}
+                            onChange={handlePropertiesChange}
+                        />
+                    </div>
                 </div>
                 <div className={classes.row}>   
                     <Input 
@@ -66,18 +81,31 @@ export default function ScenarioProperties ({
                     }
                 </div>
                 <div className={classes.row}>
-                    <p className={classes.cta}>
+                    <div className={classes.cta}>
                         <span><Button
                             onClickMethod={onClickAddBlock}
                         >
                             + API Block
                         </Button></span>
-                        <span className={classes.buttons}><Button
-                            onClickMethod={onClickAddEventsIngestor}
-                        >
-                            + Events Ingestor
-                        </Button> </span>
-                    </p>
+                        <span className={classes.buttons} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            <Button
+                                onClickMethod={onClickAddEventsIngestor}
+                            >
+                                + Events Ingestor
+                            </Button>
+                            <Tooltip tooltipText={"Save Scenario"}>
+                                <Icon 
+                                    onClickMethod={ async () => {
+                                        setActionResponse(undefined);
+                                        const response = await onClickSaveScenario();
+                                        setActionResponse(response)
+                                    }} 
+                                    iconClassName={"fa fa-fw fa-save"}
+                                    iconSize="large"
+                                />
+                            </Tooltip>
+                        </span>
+                    </div>
                 </div>
             </div>
             <div className={`${classes.column} ${classes.col2}`}>
@@ -104,15 +132,6 @@ export default function ScenarioProperties ({
                         onChange = {handlePropertiesVariablesChange}
                     />
                 </div> 
-            </div>
-            <div className={`${classes.column} ${classes.col3}`}>
-                <ScenarioPropertiesNavBar 
-                    onClickSaveScenario={ async () => {
-                        setActionResponse(undefined);
-                        const response = await onClickSaveScenario();
-                        setActionResponse(response)
-                    }}
-                ></ScenarioPropertiesNavBar>
             </div>
         </div>
     )

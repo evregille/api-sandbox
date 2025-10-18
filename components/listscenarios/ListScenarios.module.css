@@ -1,17 +1,111 @@
 .container {
-    margin: 4rem;
+    margin: 2rem auto;
+    max-width: 1200px;
+    padding: 0 2rem;
 }
 
 .container table {
-    width: 95%;
-    border-collapse: collapse;
-}
-.container td, .container th {
-    border: 1px solid #ddd;
-    padding: 1rem;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-primary);
 }
 
 .container th {
-  text-align: center;
-  background-color: #385a22;
+    background: linear-gradient(135deg, #385a22, #48732c);
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    border: none;
+    position: relative;
+}
+
+.container th:first-child {
+    border-top-left-radius: var(--radius-lg);
+}
+
+.container th:last-child {
+    border-top-right-radius: var(--radius-lg);
+}
+
+.container td {
+    padding: 1.25rem 1.5rem;
+    border: none;
+    border-bottom: 1px solid var(--border-primary);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    transition: all var(--transition-fast);
+}
+
+.container tbody tr {
+    transition: all var(--transition-fast);
+}
+
+.container tbody tr:hover {
+    background: var(--bg-tertiary);
+}
+
+.container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.container tbody tr:last-child td:first-child {
+    border-bottom-left-radius: var(--radius-lg);
+}
+
+.container tbody tr:last-child td:last-child {
+    border-bottom-right-radius: var(--radius-lg);
+}
+
+/* Actions column styling */
+.container td:last-child {
+    text-align: right;
+}
+
+.container td:last-child > div {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Title column styling */
+.container td:first-child {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Date column styling */
+.container td:nth-child(2) {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* Empty state */
+.emptyState {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-primary);
+}
+
+.emptyState h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+    font-size: 1.125rem;
+}
+
+.emptyState p {
+    margin: 0;
+    font-size: 0.875rem;
 }

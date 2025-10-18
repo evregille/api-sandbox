@@ -113,3 +113,27 @@
   --jse-color-picker-background: #656565;
   --jse-color-picker-border-box-shadow: #8c8c8c 0 0 0 1px;
 }
+
+/* Override JSONEditor button styles to prevent green gradient */
+.jse-theme-dark .jse-button,
+.jse-theme-dark button {
+  background: #808080 !important;
+  color: #e0e0e0 !important;
+  border: none !important;
+  border-radius: 3px !important;
+  padding: 0.5rem 1rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.jse-theme-dark .jse-button:hover,
+.jse-theme-dark button:hover {
+  background: #7a7a7a !important;
+  color: #e0e0e0 !important;
+}
+
+.jse-theme-dark .jse-button:active,
+.jse-theme-dark button:active {
+  background: #7a7a7a !important;
+  color: #e0e0e0 !important;
+}
