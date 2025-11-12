@@ -46,6 +46,12 @@
   padding: 1rem;
   flex: 1;
 }
+
+/* Remove extra padding from rows inside content since content already has padding */
+.content .row {
+  padding-left: 0;
+  padding-right: 0;
+}
   
 .summary {
   display: flex; 
@@ -100,6 +106,8 @@
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 .rowTitle {
@@ -127,15 +135,62 @@
   background: linear-gradient(90deg, #385a22, #48732c) !important;
 }
 
-  .list {
-    width: 250%;
-  }
-  .properties {
-    margin-top:0;
-  }
-  .separator{
-    margin-top: 2rem;
-  }
+/* Properties row - horizontal layout */
+.row.properties {
+  display: flex !important;
+  margin-top: 0;
+  flex-direction: row !important;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* List input container - takes remaining space */
+.row.properties > .list {
+  flex: 1;
+  flex-shrink: 1;
+  min-width: 0;
+  display: flex;
+}
+
+/* List container inside the list span - target the div directly */
+.row.properties > .list > div {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Min and max input containers - much smaller to give space to list */
+/* Target div containers that are direct children (Input components render divs) */
+/* The list is a span, so we target divs that come after the separator */
+.row.properties > span.separator ~ div {
+  flex: 0 0 70px !important;
+  min-width: 0 !important;
+  max-width: 70px !important;
+  width: 70px !important;
+}
+
+/* Ensure inputs in properties row don't take full width */
+.row.properties > span.separator ~ div input {
+  width: 100% !important;
+  display: block;
+  box-sizing: border-box;
+}
+
+/* Separator styling */
+.row.properties .separator {
+  margin-top: 0;
+  align-self: center;
+  padding: 0 0.5rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
 
   .textError{
     color: red;
