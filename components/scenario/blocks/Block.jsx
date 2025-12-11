@@ -31,7 +31,7 @@ export default function Block ( {
     const [ methodsFiltered, setMethodsFiltered ] = useState(apiBlock.path && apiBlock.path.length > 0 ? Object.keys(apis.paths[convertPathUrl(apiBlock.path)]) : []);
 
     const [ isParamsDocVisible, setIsParamsDocVisible ] = useState(true);
-    const [ isBodyDocVisible, setIsBodyDocVisible ] = useState(true);
+    const [ isBodyDocVisible, setIsBodyDocVisible ] = useState(false);
     const [ isDescriptionVisible, setIsDescriptionVisible ] = useState(false);
  
     // initiate if any values passed

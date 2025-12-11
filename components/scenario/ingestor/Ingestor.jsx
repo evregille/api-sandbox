@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useMemo } from 'react';
 import CodeEditor from '../blocks/CodeEditor';
 import Button from '../../button/Button';
 import {Select , Label, Input, DatePicker } from  '../../form/form';
@@ -9,6 +10,8 @@ import { IngestorNavBar } from '../blocks/BlockNavBar';
 import { calculateTimePickerDate } from '../../../lib/helper';
 
 export default function Ingestor ( { ingestor, updateIngestor, ingestorIndex, fetchBillableMetric, sendEvents, deleteIngestor }){
+    const [ isEventsVisible, setIsEventsVisible ] = useState(false);
+
     const handleFetchBillableMetric = async (e) =>{
         await fetchBillableMetric(ingestorIndex);
     }
@@ -25,10 +28,41 @@ export default function Ingestor ( { ingestor, updateIngestor, ingestorIndex, fe
         else sendEvents(ingestorIndex);
     }
 
+    const handleResetResponse = () => {
+        updateIngestor({
+            ...ingestor,
+            response: undefined
+        }, ingestorIndex)
+    }
+
+    const handleShowEventsClick = () => {
+        setIsEventsVisible(!isEventsVisible);
+    }
+
     const billable_metric = (ingestor.billable_metric && ingestor.billable_metric?.status === 200 ) ? ingestor.billable_metric.result.data : undefined;
 
+    // Determine success/error state for border styling - memoized to prevent recalculation on other state changes
+    // Response structure can be:
+    // - { response: { status: ..., result: ... }, events: ... } (success from API)
+    // - { error: true, message: ... } (validation error)
+    // - { error: true, errorMessage: ... } (API error)
+    const responseStatus = useMemo(() => {
+        if (!ingestor.response) return '';
+        
+        const hasError = ingestor.response?.error === true;
+        const nestedResponse = ingestor.response?.response;
+        const status = nestedResponse?.status;
+        const nestedError = nestedResponse?.error;
+        
+        return !hasError && !nestedError && status && status < 400 
+            ? classes.success 
+            : (hasError || nestedError || (status && status >= 400)) 
+            ? classes.error 
+            : '';
+    }, [ingestor.response]);
+
     return (
-        <div className={classes.ingestor}>
+        <div className={`${classes.ingestor} ${responseStatus}`}>
             <IngestorNavBar ingestorIndex={ingestorIndex} deleteIngestor={deleteIngestor}/>
             <div className={classes.content}>
                 <div className={classes.row}>
@@ -169,14 +203,63 @@ export default function Ingestor ( { ingestor, updateIngestor, ingestorIndex, fe
                 <div className={classes.actions}>
                     <Button onClickMethod={handleSendEvents}>SEND EVENTS</Button>
                 </div>
-                    {ingestor.response && <CodeEditor 
-                        content={{ json: ingestor.response }}
-                        readOnly={ true }
-                        mode = { 'text' }
-                        indentation = {2}
-                        mainMenuBar = { false }
-                        navigationBar = { false }
-                    />}
+                <div className={classes.row}>
+                    { ingestor.response && Object.keys(ingestor.response).length > 0 &&
+                        <div className={classes.container}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                                <Label>API Response</Label>
+                                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                                    <button 
+                                        onClick={handleResetResponse} 
+                                        style={{ 
+                                            padding: '0.25rem 0.5rem', 
+                                            fontSize: '0.75rem', 
+                                            background: 'transparent', 
+                                            border: '1px solid var(--border-secondary)', 
+                                            borderRadius: 'var(--radius-sm)', 
+                                            color: 'var(--text-secondary)', 
+                                            cursor: 'pointer',
+                                            transition: 'all var(--transition-fast)'
+                                        }}
+                                        onMouseEnter={(e) => {
+                                            e.target.style.background = 'var(--bg-tertiary)';
+                                            e.target.style.color = 'var(--text-primary)';
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            e.target.style.background = 'transparent';
+                                            e.target.style.color = 'var(--text-secondary)';
+                                        }}
+                                    >
+                                        Reset
+                                    </button>
+                                </div>
+                            </div>
+                            <CodeEditor
+                                content={{ json: ingestor.response.response || ingestor.response }}
+                                readOnly={ true }
+                                mode = { 'text' }
+                                indentation = {2}
+                                mainMenuBar = { false }
+                                navigationBar = { false }
+                            />
+                        </div>}
+                </div>
+                { ingestor.response && ingestor.response.events && Array.isArray(ingestor.response.events) && ingestor.response.events.length > 0 &&
+                <div className={classes.row} style={{ marginTop: '1rem' }}>
+                    <div className={classes.container}>
+                        <Label>Events Sent <a className={classes.blockLink} onClick={(e) => { e.preventDefault(); handleShowEventsClick(); }}>{ isEventsVisible ? '(HIDE)' : '(SHOW)' }</a></Label>
+                        { isEventsVisible &&
+                            <CodeEditor
+                                content={{ json: ingestor.response.events }}
+                                readOnly={ true }
+                                mode = { 'text' }
+                                indentation = {2}
+                                mainMenuBar = { false }
+                                navigationBar = { false }
+                            />
+                        }
+                    </div>
+                </div>}
                 </>
             }
         </div>

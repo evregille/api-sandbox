@@ -70,7 +70,6 @@
   padding: 1rem;
   text-align: right;
   border-top: 1px solid var(--border-primary);
-  background: var(--bg-card);
 }
   
 .actions a {
